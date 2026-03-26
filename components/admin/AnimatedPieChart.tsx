@@ -36,29 +36,29 @@ export default function AnimatedPieChart({
       
       {/* LEFT: Central Hero Blob Stats */}
       <div 
-        className="relative flex items-center justify-center flex-shrink-0 group"
+        className="relative flex items-center justify-center flex-shrink-0 group overflow-hidden"
         style={{ width: size, height: size }}
       >
         {/* Blob Layers (Spinning & Layered with Hollow Centers) */}
         <div className="absolute inset-0 z-0 pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity duration-700">
           {/* Base Magenta Blob (from image) - High Transparency */}
           <div 
-            className="absolute -inset-4 opacity-30 blur-[1px] animate-pulse-glow"
+            className="absolute inset-0 opacity-30 blur-[1px] animate-pulse-glow"
             style={{ 
               background: 'linear-gradient(135deg, rgba(235,20,110,0.5), rgba(120,10,100,0.3))',
               borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%',
-              animation: 'req-wave-spin 15s infinite linear',
+              animation: 'spin 15s linear infinite',
               WebkitMaskImage: 'radial-gradient(circle at center, transparent 40%, black 41%)',
               maskImage: 'radial-gradient(circle at center, transparent 40%, black 41%)'
             }} 
           />
           {/* Accent Deep Purple/Indigo Blob - High Transparency */}
           <div 
-            className="absolute -inset-2 opacity-40"
+            className="absolute inset-1 opacity-40"
             style={{ 
               background: 'linear-gradient(135deg, rgba(90,20,200,0.4), rgba(50,0,100,0.6))',
               borderRadius: '40% 60% 70% 30% / 50% 60% 30% 60%',
-              animation: 'req-wave-spin 20s infinite linear reverse',
+              animation: 'spin 20s linear infinite reverse',
               WebkitMaskImage: 'radial-gradient(circle at center, transparent 44%, black 45%)',
               maskImage: 'radial-gradient(circle at center, transparent 44%, black 45%)'
             }} 
@@ -69,7 +69,7 @@ export default function AnimatedPieChart({
             style={{ 
               background: 'linear-gradient(135deg, rgba(255, 20, 90, 0.4), rgba(150, 0, 80, 0.2))',
               borderRadius: '50% 50% 30% 70% / 50% 40% 60% 50%',
-              animation: 'req-wave-spin 12s infinite linear'
+              animation: 'spin 12s linear infinite'
             }} 
           />
         </div>
@@ -106,7 +106,7 @@ export default function AnimatedPieChart({
                     top: mounted ? `${100 - pct}%` : '100%', 
                     background: `linear-gradient(180deg, ${bg.color}, transparent 80%)`,
                     borderRadius: '40%',
-                    animation: `req-wave-spin ${7 + (i % 3)*3}s infinite linear ${i % 2 === 0 ? 'reverse' : ''}`
+                    animation: `spin ${7 + (i % 3)*3}s linear infinite ${i % 2 === 0 ? 'reverse' : ''}`
                   }} 
                 />
                 <div 
@@ -115,7 +115,7 @@ export default function AnimatedPieChart({
                     top: mounted ? `${100 - pct + 5}%` : '100%', 
                     background: bg.color,
                     borderRadius: '43%',
-                    animation: `req-wave-spin ${9 + (i % 3)*2}s infinite linear`
+                    animation: `spin ${9 + (i % 3)*2}s linear infinite`
                   }} 
                 />
 
