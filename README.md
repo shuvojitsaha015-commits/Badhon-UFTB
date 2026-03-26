@@ -1,6 +1,6 @@
 # BADHON UFTB — Blood Donor Directory
 
-A production-ready blood donor directory platform for University of Frontier Technology (UAP) and the wider Dhaka community.
+A production-ready blood donor directory platform for University of Frontier Technology (UFTB) and the wider Dhaka community.
 
 ## Tech Stack
 
