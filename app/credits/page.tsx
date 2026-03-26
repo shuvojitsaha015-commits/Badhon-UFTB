@@ -193,7 +193,7 @@ export default function CreditsPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const devMembers = members.filter(m => m.team_type === 'dev' || !m.team_type)
+  const coreMembers = members.filter(m => m.is_core_team)
 
   /* ── Medal ranks ── */
   const rankMedal = (i: number) => {
@@ -230,13 +230,13 @@ export default function CreditsPage() {
             </p>
           </div>
 
-          {/* ── Dev Team — 3D Carousel ── */}
-          {devMembers.length > 0 && (
+          {/* ── Core Team — 3D Carousel ── */}
+          {coreMembers.length > 0 && (
             <section>
               <h2 className="font-display text-2xl tracking-wide text-center mb-2" style={{ color: 'var(--text-primary)' }}>
-                {lang === 'en' ? 'DEV TEAM' : 'ডেভ টিম'}
+                {lang === 'en' ? 'CORE TEAM' : 'কোর টিম'}
               </h2>
-              <DevCarousel members={devMembers} />
+              <DevCarousel members={coreMembers} />
             </section>
           )}
 
@@ -278,15 +278,21 @@ export default function CreditsPage() {
                       </div>
                     </div>
 
-                    {/* Team type chip */}
-                    <span className="at-chip"
-                      style={{
-                        background: m.team_type === 'management' ? 'rgba(59,130,246,0.1)' : 'rgba(230,57,70,0.1)',
-                        color: m.team_type === 'management' ? '#60a5fa' : 'var(--red)',
-                        borderColor: m.team_type === 'management' ? 'rgba(59,130,246,0.2)' : 'rgba(230,57,70,0.2)',
-                      }}>
-                      {m.team_type === 'management' ? 'Mgmt' : 'Dev'}
-                    </span>
+                    {/* Team type chips — dual badges for 'both' */}
+                    <div className="flex gap-1" style={{ position: 'absolute', top: '0.5rem', right: '0.5rem' }}>
+                      {(m.team_type === 'dev' || m.team_type === 'both' || !m.team_type) && (
+                        <span className="at-chip"
+                          style={{ background: 'rgba(230,57,70,0.1)', color: 'var(--red)', borderColor: 'rgba(230,57,70,0.2)' }}>
+                          Dev
+                        </span>
+                      )}
+                      {(m.team_type === 'management' || m.team_type === 'both') && (
+                        <span className="at-chip"
+                          style={{ background: 'rgba(59,130,246,0.1)', color: '#60a5fa', borderColor: 'rgba(59,130,246,0.2)' }}>
+                          Mgmt
+                        </span>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -383,14 +389,26 @@ export default function CreditsPage() {
               {modalMember.name}
             </h3>
             <p className="text-sm mt-1" style={{ color: 'var(--red)' }}>{modalMember.role}</p>
-            <span className="inline-block mt-2 text-xs px-2 py-0.5 rounded-full border"
-              style={{
-                background: modalMember.team_type === 'management' ? 'rgba(59,130,246,0.1)' : 'rgba(230,57,70,0.1)',
-                color: modalMember.team_type === 'management' ? '#60a5fa' : 'var(--red)',
-                borderColor: modalMember.team_type === 'management' ? 'rgba(59,130,246,0.2)' : 'rgba(230,57,70,0.2)',
-              }}>
-              {modalMember.team_type === 'management' ? 'Management' : 'Dev Team'}
-            </span>
+            <div className="flex gap-2 mt-2">
+              {(modalMember.team_type === 'dev' || modalMember.team_type === 'both' || !modalMember.team_type) && (
+                <span className="inline-block text-xs px-2 py-0.5 rounded-full border"
+                  style={{ background: 'rgba(230,57,70,0.1)', color: 'var(--red)', borderColor: 'rgba(230,57,70,0.2)' }}>
+                  Dev Team
+                </span>
+              )}
+              {(modalMember.team_type === 'management' || modalMember.team_type === 'both') && (
+                <span className="inline-block text-xs px-2 py-0.5 rounded-full border"
+                  style={{ background: 'rgba(59,130,246,0.1)', color: '#60a5fa', borderColor: 'rgba(59,130,246,0.2)' }}>
+                  Management
+                </span>
+              )}
+              {modalMember.is_core_team && (
+                <span className="inline-block text-xs px-2 py-0.5 rounded-full border"
+                  style={{ background: 'rgba(234,179,8,0.1)', color: '#facc15', borderColor: 'rgba(234,179,8,0.2)' }}>
+                  ⭐ Core
+                </span>
+              )}
+            </div>
             <p className="text-sm mt-4" style={{ color: 'var(--text-secondary)' }}>
               {modalMember.contribution}
             </p>
@@ -505,7 +523,7 @@ function DevCarousel({ members }: { members: CreditMember[] }) {
   const perspFactorBack = perspective / (perspective + radius * Math.cos(TILT_RAD))
   const visualExtentUp = (CARD_H / 2 + radius * Math.sin(TILT_RAD)) * perspFactorBack
   // Total scene height = both extents + generous padding
-  const sceneH = Math.round(visualExtentUp + visualExtentDown + 160)
+  const sceneH = Math.round(visualExtentUp + visualExtentDown + 80)
 
   const startAnimation = useCallback(() => {
     const el = rigRef.current

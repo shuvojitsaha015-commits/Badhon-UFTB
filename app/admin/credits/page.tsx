@@ -23,7 +23,8 @@ export default function AdminCreditsPage() {
   const [broadcastSending, setBroadcastSending] = useState(false)
   const [broadcastDone, setBroadcastDone] = useState(false)
   const [form, setForm] = useState({
-    name: '', role: '', contribution: '', github_url: '', linkedin_url: '', facebook_url: '', team_type: 'dev'
+    name: '', role: '', contribution: '', github_url: '', linkedin_url: '', facebook_url: '',
+    is_dev: true, is_mgmt: false, is_core_team: false,
   })
   const [createPhotoBlob, setCreatePhotoBlob] = useState<Blob | null>(null)
   const [submitting, setSubmitting] = useState(false)
@@ -31,7 +32,8 @@ export default function AdminCreditsPage() {
   /* ── Edit modal state ── */
   const [editingMember, setEditingMember] = useState<CreditMember | null>(null)
   const [editForm, setEditForm] = useState({
-    name: '', role: '', contribution: '', github_url: '', linkedin_url: '', facebook_url: '', team_type: 'dev'
+    name: '', role: '', contribution: '', github_url: '', linkedin_url: '', facebook_url: '',
+    is_dev: true, is_mgmt: false, is_core_team: false,
   })
   const [editPhotoBlob, setEditPhotoBlob] = useState<Blob | null>(null)
   const [editPhotoChanged, setEditPhotoChanged] = useState(false)
@@ -73,8 +75,11 @@ export default function AdminCreditsPage() {
     setSubmitting(true)
 
     // 1. Insert the row first
+    const team_type = form.is_dev && form.is_mgmt ? 'both' : form.is_mgmt ? 'management' : 'dev'
     const { data: inserted, error } = await supabase.from('credits').insert({
-      ...form,
+      name: form.name, role: form.role, contribution: form.contribution,
+      team_type,
+      is_core_team: form.is_core_team,
       order_index: credits.length,
       github_url: form.github_url || null,
       linkedin_url: form.linkedin_url || null,
@@ -92,7 +97,7 @@ export default function AdminCreditsPage() {
     }
 
     toast.success('Member added')
-    setForm({ name: '', role: '', contribution: '', github_url: '', linkedin_url: '', facebook_url: '', team_type: 'dev' })
+    setForm({ name: '', role: '', contribution: '', github_url: '', linkedin_url: '', facebook_url: '', is_dev: true, is_mgmt: false, is_core_team: false })
     setCreatePhotoBlob(null)
     setShowForm(false)
     setSubmitting(false)
@@ -109,7 +114,9 @@ export default function AdminCreditsPage() {
       github_url: m.github_url || '',
       linkedin_url: m.linkedin_url || '',
       facebook_url: m.facebook_url || '',
-      team_type: m.team_type || 'dev',
+      is_dev: m.team_type === 'dev' || m.team_type === 'both' || !m.team_type,
+      is_mgmt: m.team_type === 'management' || m.team_type === 'both',
+      is_core_team: m.is_core_team || false,
     })
     setEditPhotoBlob(null)
     setEditPhotoChanged(false)
@@ -120,6 +127,7 @@ export default function AdminCreditsPage() {
     if (!editingMember) return
     setEditSaving(true)
 
+    const editTeamType = editForm.is_dev && editForm.is_mgmt ? 'both' : editForm.is_mgmt ? 'management' : 'dev'
     const updates: Record<string, unknown> = {
       name: editForm.name,
       role: editForm.role,
@@ -127,7 +135,8 @@ export default function AdminCreditsPage() {
       github_url: editForm.github_url || null,
       linkedin_url: editForm.linkedin_url || null,
       facebook_url: editForm.facebook_url || null,
-      team_type: editForm.team_type,
+      team_type: editTeamType,
+      is_core_team: editForm.is_core_team,
     }
 
     // Upload new photo if changed
@@ -217,8 +226,8 @@ export default function AdminCreditsPage() {
     fetchArticles()
   }
 
-  const devTeam = credits.filter(m => m.team_type === 'dev' || !m.team_type)
-  const managementTeam = credits.filter(m => m.team_type === 'management')
+  const devTeam = credits.filter(m => m.team_type === 'dev' || m.team_type === 'both' || !m.team_type)
+  const managementTeam = credits.filter(m => m.team_type === 'management' || m.team_type === 'both')
 
   /* ── Close edit modal on Escape ── */
   useEffect(() => {
@@ -291,23 +300,37 @@ export default function AdminCreditsPage() {
                       className="clay-input w-full px-3 py-2.5 text-sm" />
                   </div>
                 ))}
-                {/* Team type */}
+                {/* Role toggles — Dev & Mgmt (non-exclusive) */}
                 <div>
-                  <label className="text-xs font-mono text-text-muted uppercase tracking-wider block mb-1">Team</label>
-                  <div className="flex gap-2">
-                    {([
-                      { val: 'dev', label: 'Dev Team', Icon: Code2 },
-                      { val: 'management', label: 'Management', Icon: Shield },
-                    ] as const).map(t => (
-                      <button type="button" key={t.val}
-                        onClick={() => setForm(f => ({ ...f, team_type: t.val }))}
-                        className={`flex items-center gap-1.5 px-3 py-2 rounded-clay border text-xs transition-all ${
-                          form.team_type === t.val ? 'bg-red/20 text-red-light border-red/30' : 'border-border text-text-muted'
-                        }`}>
-                        <t.Icon size={12} /> {t.label}
-                      </button>
-                    ))}
+                  <label className="text-xs font-mono text-text-muted uppercase tracking-wider block mb-1">Roles</label>
+                  <div className="flex gap-2 flex-wrap">
+                    <button type="button"
+                      onClick={() => setForm(f => ({ ...f, is_dev: !f.is_dev }))}
+                      className={`flex items-center gap-1.5 px-3 py-2 rounded-clay border text-xs transition-all ${
+                        form.is_dev ? 'bg-red/20 text-red-light border-red/30' : 'border-border text-text-muted'
+                      }`}>
+                      <Code2 size={12} /> Dev
+                    </button>
+                    <button type="button"
+                      onClick={() => setForm(f => ({ ...f, is_mgmt: !f.is_mgmt }))}
+                      className={`flex items-center gap-1.5 px-3 py-2 rounded-clay border text-xs transition-all ${
+                        form.is_mgmt ? 'bg-blue-500/20 text-blue-400 border-blue-500/30' : 'border-border text-text-muted'
+                      }`}>
+                      <Shield size={12} /> Management
+                    </button>
                   </div>
+                </div>
+                {/* Core Team toggle */}
+                <div>
+                  <label className="text-xs font-mono text-text-muted uppercase tracking-wider block mb-1">Core Team</label>
+                  <button type="button"
+                    onClick={() => setForm(f => ({ ...f, is_core_team: !f.is_core_team }))}
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-clay border text-xs transition-all ${
+                      form.is_core_team ? 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30' : 'border-border text-text-muted'
+                    }`}>
+                    <Star size={12} /> {form.is_core_team ? 'Core Team ✓' : 'Not Core Team'}
+                  </button>
+                  <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>Core team members appear in the 3D carousel on the Credits page.</p>
                 </div>
                 <div className="sm:col-span-2">
                   <label className="text-xs font-mono text-text-muted uppercase tracking-wider block mb-1">Contribution *</label>
@@ -341,6 +364,7 @@ export default function AdminCreditsPage() {
               <Code2 size={14} className="text-red" />
               <h2 className="font-display text-base tracking-wide">DEV TEAM</h2>
               <span className="text-xs text-text-muted">({devTeam.length})</span>
+              <span className="text-xs px-1.5 py-0.5 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 ml-1">⭐ {credits.filter(m => m.is_core_team).length} core</span>
             </div>
             {devTeam.length === 0 ? (
               <p className="text-text-muted text-sm py-4">No dev team members yet.</p>
@@ -753,21 +777,33 @@ BADHON UFTB Admin Team`}
             ))}
 
             <div>
-              <label className="text-xs font-mono text-text-muted uppercase tracking-wider block mb-1">Team</label>
-              <div className="flex gap-2">
-                {([
-                  { val: 'dev', label: 'Dev Team', Icon: Code2 },
-                  { val: 'management', label: 'Management', Icon: Shield },
-                ] as const).map(t => (
-                  <button type="button" key={t.val}
-                    onClick={() => setEditForm(f => ({ ...f, team_type: t.val }))}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-clay border text-xs transition-all ${
-                      editForm.team_type === t.val ? 'bg-red/20 text-red-light border-red/30' : 'border-border text-text-muted'
-                    }`}>
-                    <t.Icon size={12} /> {t.label}
-                  </button>
-                ))}
+              <label className="text-xs font-mono text-text-muted uppercase tracking-wider block mb-1">Roles</label>
+              <div className="flex gap-2 flex-wrap">
+                <button type="button"
+                  onClick={() => setEditForm(f => ({ ...f, is_dev: !f.is_dev }))}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-clay border text-xs transition-all ${
+                    editForm.is_dev ? 'bg-red/20 text-red-light border-red/30' : 'border-border text-text-muted'
+                  }`}>
+                  <Code2 size={12} /> Dev
+                </button>
+                <button type="button"
+                  onClick={() => setEditForm(f => ({ ...f, is_mgmt: !f.is_mgmt }))}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-clay border text-xs transition-all ${
+                    editForm.is_mgmt ? 'bg-blue-500/20 text-blue-400 border-blue-500/30' : 'border-border text-text-muted'
+                  }`}>
+                  <Shield size={12} /> Management
+                </button>
               </div>
+            </div>
+            <div>
+              <label className="text-xs font-mono text-text-muted uppercase tracking-wider block mb-1">Core Team</label>
+              <button type="button"
+                onClick={() => setEditForm(f => ({ ...f, is_core_team: !f.is_core_team }))}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-clay border text-xs transition-all ${
+                  editForm.is_core_team ? 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30' : 'border-border text-text-muted'
+                }`}>
+                <Star size={12} /> {editForm.is_core_team ? 'Core Team ✓' : 'Not Core Team'}
+              </button>
             </div>
 
             <div>
@@ -822,13 +858,16 @@ function MemberRow({ member, onDelete, onEdit }: {
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2">
           <p className="font-medium text-sm text-text-primary">{member.name}</p>
-          <span className={`text-xs px-1.5 py-0.5 rounded-full border ${
-            member.team_type === 'management'
-              ? 'bg-blue-500/10 text-blue-400 border-blue-500/20'
-              : 'bg-red/10 text-red border-red/20'
-          }`}>
-            {member.team_type === 'management' ? 'Mgmt' : 'Dev'}
-          </span>
+          {/* Role badges — dual when team_type is 'both' */}
+          {(member.team_type === 'dev' || member.team_type === 'both' || !member.team_type) && (
+            <span className="text-xs px-1.5 py-0.5 rounded-full border bg-red/10 text-red border-red/20">Dev</span>
+          )}
+          {(member.team_type === 'management' || member.team_type === 'both') && (
+            <span className="text-xs px-1.5 py-0.5 rounded-full border bg-blue-500/10 text-blue-400 border-blue-500/20">Mgmt</span>
+          )}
+          {member.is_core_team && (
+            <span className="text-xs px-1.5 py-0.5 rounded-full border bg-yellow-500/10 text-yellow-400 border-yellow-500/20">⭐</span>
+          )}
         </div>
         <p className="text-red-light text-xs font-mono">{member.role}</p>
         <p className="text-text-muted text-xs mt-0.5 truncate">{member.contribution}</p>

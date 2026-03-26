@@ -52,7 +52,7 @@ export default function DonorCard({ donor, showAvailabilityBadge = false, lang =
         {/* Profile picture — fills card, shrinks on hover */}
         <div className="donor-card-pic">
           {donor.picture_url ? (
-            <Image src={donor.picture_url} alt={donor.name} width={280} height={280}
+            <Image src={donor.picture_url} alt={donor.name} width={220} height={220}
               className="w-full h-full object-cover" />
           ) : (
             <div className="donor-card-fallback">

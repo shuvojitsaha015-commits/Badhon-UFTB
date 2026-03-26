@@ -483,7 +483,7 @@ body, p, span, li, td, th, label, input, textarea, button, a {
   position: relative;
   overflow: visible;
   /* Dynamic minHeight set via JS based on card count + radius — pushes All Team below */
-  padding: 2rem 0;
+  padding: 0.5rem 0;
 }
 
 .carousel-rig {
@@ -1090,7 +1090,7 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 .donor-card {
   width: 100%;
   aspect-ratio: 1;
-  max-width: 320px;
+  max-width: clamp(200px, 22vw, 280px);
   background: var(--card);
   border-radius: 24px;
   padding: 3px;
@@ -1103,13 +1103,13 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 /* Blood group badge — top right, red bg */
 .donor-card-blood {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   z-index: 4;
   font-family: 'Bebas Neue', serif;
-  font-size: 0.9rem;
-  padding: 2px 10px;
-  border-radius: 10px;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 8px;
   letter-spacing: 0.5px;
   pointer-events: none;
   background: var(--red);
@@ -1119,11 +1119,11 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 /* Availability indicator — top left */
 .donor-card-status {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 12px;
+  left: 12px;
   z-index: 4;
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   border: 2px solid var(--card);
   pointer-events: none;
@@ -1169,7 +1169,7 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 
 .donor-card-fallback span {
   font-family: 'Bebas Neue', serif;
-  font-size: 4rem;
+  font-size: 3rem;
   color: var(--red);
 }
 
@@ -1199,7 +1199,7 @@ body, p, span, li, td, th, label, input, textarea, button, a {
   background-image: 
     linear-gradient(var(--red) 1px, transparent 1px), 
     linear-gradient(90deg, var(--red) 1px, transparent 1px);
-  background-size: 30px 30px;
+  background-size: 24px 24px;
   pointer-events: none;
   z-index: 0;
 }
@@ -1207,9 +1207,9 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 .donor-card-content {
   position: absolute;
   bottom: 0;
-  left: 1.2rem;
-  right: 1.2rem;
-  height: 200px;
+  left: 1rem;
+  right: 1rem;
+  height: 170px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1219,7 +1219,7 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 .donor-card-name {
   display: block;
   font-family: 'Economica', sans-serif;
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--text-primary);
   white-space: nowrap;
@@ -1231,17 +1231,17 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 .donor-card-id {
   display: block;
   font-family: monospace;
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   color: var(--text-muted);
 }
 
 .donor-card-stats {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  font-size: 0.7rem;
+  gap: 2px;
+  font-size: 0.65rem;
   color: var(--text-secondary);
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .donor-card-stats span {
@@ -1251,15 +1251,15 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 }
 
 .donor-card-stats svg {
-  color: var(--red);
-  opacity: 0.8;
+  color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .donor-card-actions {
   position: absolute;
-  bottom: 15px;
-  left: 1.2rem;
-  right: 1.2rem;
+  bottom: 0.8rem;
+  left: 1rem;
+  right: 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1267,12 +1267,27 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 }
 
 .donor-card-phone {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 4px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.donor-card-phone:hover {
+  color: var(--red);
+}
+
+.donor-card-phone a {
+  color: var(--text-muted) !important;
+  transition: color 0.2s ease;
+}
+
+.donor-card-phone a:hover {
+  color: var(--red) !important;
 }
 
 .donor-card-share {
@@ -1281,38 +1296,32 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 }
 
 .donor-card-share button {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: transparent;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
   color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .donor-card-share button:hover {
-  transform: scale(1.1);
   color: var(--red);
+  transform: scale(1.15);
 }
 
-/* Hover effects */
-.donor-card:hover .donor-card-bottom {
-  top: 45%; 
-  border-radius: 24px 24px 21px 21px;
-}
-
-/* ── Mobile — always show bottom sliver ── */
+/* ── Mobile ── */
 @media (max-width: 768px) {
   .donor-card {
     max-width: none;
   }
-
   .donor-card-bottom {
     top: 75%;
+  }
+  .donor-card-content {
+    height: 160px;
   }
 }
 
@@ -1381,62 +1390,7 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 .wave-managed:nth-child(2) { animation-delay: -17s; }
 .wave-managed:nth-child(3) { animation-delay: -21s; }
 
-.donor-card-stats span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.donor-card-stats svg {
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-/* Action bar at bottom */
-.donor-card-actions {
-  position: absolute;
-  bottom: 0.8rem;
-  left: 1.2rem;
-  right: 1.2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 1;
-}
-
-.donor-card-phone {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.7rem;
-  color: var(--text-secondary);
-}
-
-.donor-card-phone a {
-  color: var(--text-muted) !important;
-}
-.donor-card-phone a:hover {
-  color: var(--red) !important;
-}
-
-.donor-card-share {
-  display: flex;
-  gap: 6px;
-}
-
-.donor-card-share button {
-  background: none;
-  border: none;
-  padding: 4px;
-  cursor: pointer;
-  color: var(--text-muted);
-  transition: color 0.2s, transform 0.2s;
-}
-
-.donor-card-share button:hover {
-  color: var(--red);
-  transform: scale(1.15);
-}
+/* (Donor card duplicate rules removed — consolidated into main block above) */
 
 @keyframes req-wave-spin {
   0% { transform: rotate(0deg); }
@@ -1457,13 +1411,13 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 
 /* Smooth shrink: explicit properties instead of 'all' */
 .donor-card:hover .donor-card-pic {
-  width: 80px;
-  height: 80px;
-  top: 10px;
-  left: 10px;
+  width: 70px;
+  height: 70px;
+  top: 8px;
+  left: 8px;
   border-radius: 50%;
   z-index: 3;
-  border: 5px solid color-mix(in srgb, var(--red) 70%, #fff);
+  border: 4px solid color-mix(in srgb, var(--red) 70%, #fff);
   box-shadow: 0 5px 10px rgba(0,0,0,0.15);
   transition: top 0.5s ease-in-out,
               left 0.5s ease-in-out,
@@ -1485,12 +1439,6 @@ body, p, span, li, td, th, label, input, textarea, button, a {
   transform: scale(2.5);
   object-position: center 25%;
 }
-
-/* ── Mobile — always show bottom sliver ── */
-@media (max-width: 768px) {
-  .donor-card {
-    max-width: none;
-  }
 
 /* ═══════════════════════════════════════════════════════════
    WAVECARDS (REQUEST PAGE)
@@ -1550,13 +1498,5 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 }
 .wave-managed {
   background: linear-gradient(744deg, rgba(34,197,94,0.8), rgba(74,222,128,0.4) 60%, transparent);
-}
-
-  .donor-card-bottom {
-    top: 75%;
-  }
-  .donor-card-content {
-    height: 160px;
-  }
 }
 

@@ -74,6 +74,7 @@ export interface CreditMember {
   linkedin_url?: string
   facebook_url?: string
   team_type?: string
+  is_core_team?: boolean
   order_index: number
 }
 
