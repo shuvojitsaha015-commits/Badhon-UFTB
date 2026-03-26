@@ -1,0 +1,1562 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── DARK MODE (English / default) ─────────────────────── */
+:root, .dark-mode {
+  --bg:            #0d0d0f;
+  --surface:       #161618;
+  --card:          #1e1e22;
+  --card-hover:    #26262c;
+  --border:        #2a2a30;
+  --text-primary:  #f0f0f5;
+  --text-secondary:#9999aa;
+  --text-muted:    #666677;
+  --red:           #e63946;
+  --red-light:     #ff6b6b;
+  --red-dark:      #c1121f;
+  --shadow-clay:      6px 6px 0px rgba(230,57,70,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+  --shadow-clay-sm:   3px 3px 0px rgba(230,57,70,0.4);
+  --shadow-clay-lg:   8px 8px 0px rgba(230,57,70,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+  --shadow-clay-dark: 6px 6px 0px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* ── LIGHT MODE (Bangla) ────────────────────────────────── */
+.light-mode {
+  --bg:            #fafafa;
+  --surface:       #f2f2f2;
+  --card:          #ffffff;
+  --card-hover:    #fff5f5;
+  --border:        #e0d8d8;
+  --text-primary:  #111111;
+  --text-secondary:#333333;
+  --text-muted:    #666666;
+  --red:           #c1121f;
+  --red-light:     #e63946;
+  --red-dark:      #8b0000;
+  --shadow-clay:      6px 6px 0px rgba(193,18,31,0.25), inset 0 1px 0 rgba(255,255,255,0.9);
+  --shadow-clay-sm:   3px 3px 0px rgba(193,18,31,0.2);
+  --shadow-clay-lg:   8px 8px 0px rgba(193,18,31,0.25), inset 0 1px 0 rgba(255,255,255,0.95);
+  --shadow-clay-dark: 6px 6px 0px rgba(180,160,160,0.4), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+* { box-sizing: border-box; padding: 0; margin: 0; }
+html, body { max-width: 100vw; overflow-x: hidden; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* noise only in dark */
+.noise-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+.light-mode .noise-overlay { display: none; }
+
+/* nav background */
+nav {
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+.light-mode nav.scrolled {
+  background-color: rgba(255,255,255,0.95) !important;
+  border-bottom-color: var(--border) !important;
+}
+
+@layer components {
+  /* ── Cards ── */
+  .clay-card {
+    background-color: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-clay);
+    transition: all 0.2s ease;
+  }
+  .clay-card:hover {
+    background-color: var(--card-hover);
+    box-shadow: var(--shadow-clay-lg);
+    transform: translateY(-2px);
+  }
+  .clay-card-static {
+    background-color: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-clay-dark);
+  }
+
+  /* ── Buttons ── */
+  .clay-btn {
+    background-color: var(--red);
+    border-radius: 12px;
+    border: 2px solid var(--red-dark);
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: var(--shadow-clay-sm);
+    transition: all 0.15s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .clay-btn:hover { background-color: var(--red-light); box-shadow: var(--shadow-clay); }
+  .clay-btn:active { transform: translateY(2px); box-shadow: none; }
+
+  .clay-btn-outline {
+    background-color: transparent;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    color: var(--text-primary);
+    font-weight: 600;
+    box-shadow: var(--shadow-clay-dark);
+    transition: all 0.15s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .clay-btn-outline:hover { border-color: var(--red); color: var(--red); }
+  .clay-btn-outline:active { transform: translateY(2px); box-shadow: none; }
+
+  /* ── Inputs ── */
+  .clay-input {
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    transition: all 0.15s ease;
+    outline: none;
+    width: 100%;
+  }
+  .clay-input::placeholder { color: var(--text-muted); }
+  .clay-input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(230,57,70,0.12); }
+  /* light mode inputs need visible background */
+  .light-mode .clay-input { background-color: #ffffff; border-color: #d0c8c8; }
+  .light-mode .clay-input:focus { border-color: var(--red); }
+
+  /* ── Blood Badge ── */
+  .blood-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', serif; font-size: 0.875rem;
+    padding: 4px 12px; border-radius: 9999px; border: 1px solid;
+    font-weight: 700; letter-spacing: 0.05em;
+  }
+
+  /* ── Section title ── */
+  .section-title {
+    font-family: 'Bebas Neue', serif;
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+  }
+  @media (min-width: 768px) { .section-title { font-size: 3rem; } }
+}
+
+/* ── Lang toggle ───────────────────────────────────────── */
+.lang-toggle {
+  font-weight: 700; font-size: 0.8rem;
+  padding: 5px 14px; border-radius: 999px;
+  border: 2px solid var(--red);
+  color: var(--red);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.lang-toggle:hover { background: var(--red); color: #ffffff; }
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--red); }
+::selection { background: rgba(230,57,70,0.25); color: var(--text-primary); }
+
+/* ── Animations ────────────────────────────────────────── */
+@keyframes availablePulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+  50%      { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+}
+.available-pulse { animation: availablePulse 2s ease-in-out infinite; }
+
+@keyframes pulseGlow {
+  0%,100% { filter: drop-shadow(0 0 6px rgba(230,57,70,0.4)); }
+  50%      { filter: drop-shadow(0 0 14px rgba(230,57,70,0.7)); }
+}
+.animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up { animation: slideUp 0.4s ease-out; }
+
+/* ── Light mode — ensure all text stays readable ───────── */
+.light-mode h1,
+.light-mode h2,
+.light-mode h3,
+.light-mode h4,
+.light-mode p,
+.light-mode span,
+.light-mode label,
+.light-mode a:not(.clay-btn) {
+  /* relies on CSS variables set above — no override needed
+     but guard against any hardcoded white text classes */
+}
+
+/* Force readable text in light mode for Tailwind white/gray classes */
+.light-mode .text-white  { color: var(--text-primary) !important; }
+.light-mode .text-gray-100,
+.light-mode .text-gray-200,
+.light-mode .text-gray-300 { color: var(--text-secondary) !important; }
+
+/* Force high contrast for vibrant colored text on light backgrounds */
+.light-mode .text-yellow-400 { color: #854d0e !important; /* dark yellow/mustard */ }
+.light-mode .text-green-400 { color: #166534 !important; /* dark forest green */ }
+.light-mode .text-red { color: #991b1b !important; /* deep crimson */ }
+
+/* nav links in light mode */
+.light-mode nav a,
+.light-mode nav button:not(.clay-btn):not(.lang-toggle) {
+  color: var(--text-secondary);
+}
+
+/* card backgrounds in light mode */
+.light-mode .clay-card,
+.light-mode .clay-card-static {
+  background-color: #ffffff;
+  border-color: #e0d8d8;
+}
+.light-mode .clay-card:hover { background-color: #fff5f5; }
+
+/* surface sections in light mode */
+.light-mode section[style*="var(--surface)"],
+.light-mode footer { background-color: var(--surface); }
+
+/* Bangla font */
+.light-mode body { font-family: 'Hind Siliguri', 'DM Sans', sans-serif; }
+.light-mode *:not(.font-display):not(.font-mono):not(.blood-badge):not(.blood-group-circle):not(.donor-card-blood):not(code):not(pre) { 
+  font-family: inherit; 
+}
+
+/* Force specific display elements to retain English fonts in Light Mode */
+.light-mode .font-display,
+.light-mode .blood-badge,
+.light-mode .blood-group-circle,
+.light-mode .donor-card-blood { 
+  font-family: 'Bebas Neue', serif !important; 
+}
+
+.light-mode .font-mono, 
+.light-mode code, 
+.light-mode pre { 
+  font-family: 'JetBrains Mono', monospace !important; 
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATED MESH GRADIENT — HERO BACKGROUND
+   ═══════════════════════════════════════════════════════════ */
+
+.hero-mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── DARK MODE fluid blobs ── */
+.dark-mode .hero-mesh::before {
+  content: '';
+  position: absolute;
+  width: 900px; height: 750px;
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  background: radial-gradient(ellipse at 40% 50%,
+    rgba(230, 57, 70, 0.30) 0%,
+    rgba(193, 18, 31, 0.15) 42%,
+    transparent 68%
+  );
+  top: -200px; left: 10%;
+  animation: fluidBlob1 16s ease-in-out infinite;
+  filter: blur(38px);
+}
+
+.dark-mode .hero-mesh::after {
+  content: '';
+  position: absolute;
+  width: 680px; height: 580px;
+  border-radius: 45% 55% 38% 62% / 58% 42% 55% 45%;
+  background: radial-gradient(ellipse at 60% 50%,
+    rgba(255, 75, 85, 0.28) 0%,
+    rgba(230, 57, 70, 0.12) 48%,
+    transparent 70%
+  );
+  bottom: -60px; right: 3%;
+  animation: fluidBlob2 21s ease-in-out infinite;
+  filter: blur(42px);
+}
+
+.dark-mode .hero-mesh span {
+  display: block;
+  position: absolute;
+  width: 580px; height: 520px;
+  border-radius: 52% 48% 44% 56% / 46% 54% 48% 52%;
+  background: radial-gradient(ellipse at 50% 55%,
+    rgba(155, 10, 22, 0.32) 0%,
+    rgba(230, 57, 70, 0.10) 52%,
+    transparent 70%
+  );
+  top: 28%; left: -80px;
+  animation: fluidBlob3 26s ease-in-out infinite;
+  filter: blur(44px);
+}
+
+/* ── LIGHT MODE fluid blobs ── */
+.light-mode .hero-mesh::before {
+  content: '';
+  position: absolute;
+  width: 900px; height: 750px;
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  background: radial-gradient(ellipse at 40% 50%,
+    rgba(230, 57, 70, 0.26) 0%,
+    rgba(255, 120, 130, 0.13) 42%,
+    transparent 68%
+  );
+  top: -200px; left: 10%;
+  animation: fluidBlob1 16s ease-in-out infinite;
+  filter: blur(45px);
+}
+
+.light-mode .hero-mesh::after {
+  content: '';
+  position: absolute;
+  width: 680px; height: 580px;
+  border-radius: 45% 55% 38% 62% / 58% 42% 55% 45%;
+  background: radial-gradient(ellipse at 60% 50%,
+    rgba(255, 140, 140, 0.44) 0%,
+    rgba(230,  57,  70, 0.18) 48%,
+    transparent 70%
+  );
+  bottom: -60px; right: 3%;
+  animation: fluidBlob2 21s ease-in-out infinite;
+  filter: blur(48px);
+}
+
+.light-mode .hero-mesh span {
+  display: block;
+  position: absolute;
+  width: 580px; height: 520px;
+  border-radius: 52% 48% 44% 56% / 46% 54% 48% 52%;
+  background: radial-gradient(ellipse at 50% 55%,
+    rgba(255, 175, 175, 0.50) 0%,
+    rgba(230,  57,  70, 0.16) 52%,
+    transparent 70%
+  );
+  top: 28%; left: -80px;
+  animation: fluidBlob3 26s ease-in-out infinite;
+  filter: blur(50px);
+}
+
+/* Fluid keyframes — translate + border-radius morph = lava lamp effect */
+@keyframes fluidBlob1 {
+  0%   { transform: translate(0,     0)    scale(1);    border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+  15%  { transform: translate(45px, -35px) scale(1.05); border-radius: 48% 52% 44% 56% / 55% 45% 58% 42%; }
+  35%  { transform: translate(90px, -55px) scale(1.09); border-radius: 42% 58% 38% 62% / 62% 38% 52% 48%; }
+  55%  { transform: translate(60px,  55px) scale(0.95); border-radius: 55% 45% 60% 40% / 42% 58% 44% 56%; }
+  75%  { transform: translate(-40px, 40px) scale(1.03); border-radius: 50% 50% 46% 54% / 48% 52% 56% 44%; }
+  90%  { transform: translate(-20px,-15px) scale(0.98); border-radius: 58% 42% 52% 48% / 54% 46% 42% 58%; }
+  100% { transform: translate(0,     0)    scale(1);    border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+}
+
+@keyframes fluidBlob2 {
+  0%   { transform: translate(0,      0)    scale(1);    border-radius: 45% 55% 38% 62% / 58% 42% 55% 45%; }
+  20%  { transform: translate(-65px,  45px) scale(1.08); border-radius: 58% 42% 52% 48% / 44% 56% 40% 60%; }
+  42%  { transform: translate(-25px,  80px) scale(0.93); border-radius: 40% 60% 58% 42% / 56% 44% 62% 38%; }
+  60%  { transform: translate( 55px,  35px) scale(1.06); border-radius: 52% 48% 44% 56% / 40% 60% 48% 52%; }
+  80%  { transform: translate( 35px, -50px) scale(0.96); border-radius: 62% 38% 50% 50% / 50% 50% 44% 56%; }
+  100% { transform: translate(0,      0)    scale(1);    border-radius: 45% 55% 38% 62% / 58% 42% 55% 45%; }
+}
+
+@keyframes fluidBlob3 {
+  0%   { transform: translate(0,     0)    scale(1);    border-radius: 52% 48% 44% 56% / 46% 54% 48% 52%; }
+  18%  { transform: translate(55px,  65px) scale(1.10); border-radius: 44% 56% 56% 44% / 58% 42% 44% 56%; }
+  38%  { transform: translate(25px, -45px) scale(0.92); border-radius: 60% 40% 48% 52% / 44% 56% 56% 44%; }
+  58%  { transform: translate(-55px,-30px) scale(1.06); border-radius: 46% 54% 40% 60% / 52% 48% 62% 38%; }
+  78%  { transform: translate(-30px, 55px) scale(0.96); border-radius: 56% 44% 52% 48% / 38% 62% 46% 54%; }
+  100% { transform: translate(0,     0)    scale(1);    border-radius: 52% 48% 44% 56% / 46% 54% 48% 52%; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESTORE ORIGINAL TYPOGRAPHY — Bebas Neue display, DM Sans body
+   ═══════════════════════════════════════════════════════════ */
+
+.font-display,
+h1.font-display,
+h2.font-display,
+h3.font-display {
+  font-family: 'Bebas Neue', serif !important;
+  letter-spacing: 0.04em;
+}
+
+/* Body text stays DM Sans in both modes */
+body, p, span, li, td, th, label, input, textarea, button, a {
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Bangla mode — Hind Siliguri for body only, keep Bebas for display */
+.light-mode body,
+.light-mode p,
+.light-mode span:not(.font-display),
+.light-mode li,
+.light-mode label {
+  font-family: 'Hind Siliguri', 'DM Sans', sans-serif;
+}
+
+/* Mono stays monospace */
+.font-mono, code, pre {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO HEADLINE — massive, wide, attention-grabbing
+   ═══════════════════════════════════════════════════════════ */
+
+.hero-headline {
+  font-size: clamp(5rem, 13vw, 10rem);
+  letter-spacing: 0.06em;
+  line-height: 0.95;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Bangla: glyphs are naturally wider, tune down size + spacing */
+.light-mode .hero-headline {
+  font-size: clamp(3.4rem, 9vw, 7.5rem);
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BLOOD GROUP CIRCLES — exact v1/v2 style
+   Large pill-shaped badges, clay shadow, float animation
+   ═══════════════════════════════════════════════════════════ */
+
+.blood-group-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 9999px;
+  border: 1.5px solid;
+  font-family: 'Bebas Neue', serif;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+}
+.blood-group-circle:hover {
+  box-shadow: 6px 6px 0px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  transform: scale(1.12) translateY(-1px);
+}
+.light-mode .blood-group-circle {
+  box-shadow: 4px 4px 0px rgba(180,160,160,0.35), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   3D CAROUSEL — Dev Team credits section
+   ═══════════════════════════════════════════════════════════ */
+
+.carousel-scene {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+  /* Dynamic minHeight set via JS based on card count + radius — pushes All Team below */
+  padding: 2rem 0;
+}
+
+.carousel-rig {
+  width: 200px;
+  height: 260px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.carousel-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: default;
+}
+
+.carousel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-card .carousel-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', serif;
+  font-size: 4rem;
+  color: var(--red);
+  background: var(--surface);
+}
+
+/* In-card overlay — slides up from bottom */
+.carousel-card .card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 0 0 16px 16px;
+  padding: 10px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 3px;
+  transform: translateY(100%);
+  transition: transform 220ms ease;
+  pointer-events: none;
+}
+
+.carousel-card:hover .card-overlay {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.card-overlay .overlay-name {
+  font-family: 'Economica', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-overlay .overlay-role {
+  font-size: 0.7rem;
+  color: var(--red);
+  line-height: 1.2;
+}
+
+.card-overlay .overlay-contribution {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.card-overlay .overlay-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.card-overlay .overlay-socials a {
+  color: var(--text-muted);
+  transition: color 150ms ease;
+  display: flex;
+}
+
+.card-overlay .overlay-socials a:hover {
+  color: var(--text-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ALL TEAM — compact horizontal cards
+   ═══════════════════════════════════════════════════════════ */
+
+.all-team-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  position: relative;
+  min-height: 60px;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.all-team-card:hover {
+  border-color: var(--red);
+}
+
+.all-team-card .at-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.all-team-card .at-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.all-team-card .at-avatar .at-initial {
+  font-family: 'Bebas Neue', serif;
+  font-size: 1.1rem;
+  color: var(--red);
+}
+
+.all-team-card .at-info {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+/* Name + role layer (default visible) */
+.all-team-card .at-text {
+  transition: opacity 200ms ease;
+}
+
+.all-team-card:hover .at-text {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Social icons layer (visible on hover) */
+.all-team-card .at-socials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.all-team-card:hover .at-socials {
+  opacity: 1;
+}
+
+.all-team-card .at-socials a,
+.all-team-card .at-socials span {
+  color: var(--text-muted);
+  display: flex;
+  transition: color 150ms ease;
+}
+
+.all-team-card .at-socials a:hover {
+  color: var(--text-primary);
+}
+
+.all-team-card .at-chip {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-size: 0.6rem;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  border: 1px solid;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CREDITS MODAL
+   ═══════════════════════════════════════════════════════════ */
+
+.credits-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 200ms ease;
+}
+
+.credits-modal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px 28px 28px;
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  animation: slideUp 300ms ease;
+}
+
+.credits-modal .modal-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  overflow: hidden;
+  border: 3px solid var(--red);
+  box-shadow: 0 0 20px rgba(230,57,70,0.4);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.credits-modal .modal-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.credits-modal .modal-avatar .modal-initial {
+  font-family: 'Bebas Neue', serif;
+  font-size: 2.5rem;
+  color: var(--red);
+}
+
+.credits-modal .modal-socials {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.credits-modal .modal-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.credits-modal .modal-socials a:hover {
+  color: var(--text-primary);
+  border-color: var(--red);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BADHON LOADER — blood-drop pulse + ripple
+   ═══════════════════════════════════════════════════════════ */
+
+.badhon-loader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.badhon-loader-page {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.badhon-loader-drop {
+  animation: loaderPulse 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(230,57,70,0.5));
+  z-index: 1;
+}
+
+.badhon-loader-ripple {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  opacity: 0;
+  animation: loaderRipple 1.6s ease-out infinite;
+}
+
+@keyframes loaderPulse {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.12); }
+}
+
+@keyframes loaderRipple {
+  0%   { transform: scale(0.4); opacity: 0.6; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STAGGERED LIST ANIMATION — admin animated lists
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes listSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-list-item {
+  animation: listSlideIn 0.35s ease-out both;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INFINITE MARQUEE — top donors scrolling cards
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll var(--marquee-speed, 40s) linear infinite;
+}
+
+.marquee-container {
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BENTO GRID — dashboard & report
+   ═══════════════════════════════════════════════════════════ */
+
+.bento-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(120px, auto);
+}
+
+@media (max-width: 1024px) {
+  .bento-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .bento-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.bento-tile {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bento-tile:hover {
+  border-color: rgba(230,57,70,0.4);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.12),
+    0 0 20px rgba(230,57,70,0.08);
+}
+
+/* Animated gradient sweep border */
+.bento-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1.5px;
+  background: linear-gradient(
+    var(--bento-angle, 135deg),
+    rgba(230,57,70,0.5),
+    rgba(230,57,70,0.1) 40%,
+    transparent 60%,
+    rgba(230,57,70,0.1) 80%,
+    rgba(230,57,70,0.3)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bento-tile:hover::before {
+  opacity: 1;
+  animation: bento-glow-sweep 3s linear infinite;
+}
+
+/* Inner spotlight glow */
+.bento-tile::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(230,57,70,0.04) 0%, transparent 50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.bento-tile:hover::after { opacity: 1; }
+
+@keyframes bento-glow-sweep {
+  from { --bento-angle: 0deg; }
+  to   { --bento-angle: 360deg; }
+}
+
+@property --bento-angle {
+  syntax: "<angle>";
+  initial-value: 135deg;
+  inherits: false;
+}
+
+.bento-span-2 { grid-column: span 2; }
+.bento-span-3 { grid-column: span 3; }
+.bento-row-2  { grid-row: span 2; }
+
+@media (max-width: 768px) {
+  .bento-span-2, .bento-span-3 { grid-column: span 1; }
+  .bento-row-2 { grid-row: span 1; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   AUTO-COLLAPSIBLE SIDEBAR — collapsed by default, expand on hover
+   ═══════════════════════════════════════════════════════════ */
+
+.admin-sidebar {
+  width: 56px;
+  overflow: hidden;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 30;
+}
+
+.admin-sidebar:hover {
+  width: 224px;
+}
+
+/* ALL text labels: completely hidden when collapsed */
+.admin-sidebar .sidebar-label,
+.admin-sidebar .sidebar-label-wrap {
+  display: none;
+}
+
+.admin-sidebar:hover .sidebar-label,
+.admin-sidebar:hover .sidebar-label-wrap {
+  display: inline;
+}
+
+/* Logo — center icon when collapsed */
+.admin-sidebar .sidebar-logo {
+  justify-content: center !important;
+  gap: 0 !important;
+  padding: 0.75rem !important;
+}
+
+.admin-sidebar:hover .sidebar-logo {
+  justify-content: flex-start !important;
+  gap: 0.5rem !important;
+  padding: 1.25rem !important;
+}
+
+/* Nav items — center icon when collapsed */
+.admin-sidebar .sidebar-nav-item {
+  justify-content: center !important;
+  gap: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 40px;
+  margin: 0 auto;
+}
+
+.admin-sidebar:hover .sidebar-nav-item {
+  justify-content: flex-start !important;
+  gap: 0.75rem !important;
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+  width: auto;
+  margin: 0;
+}
+
+/* Nav container */
+.admin-sidebar .sidebar-nav {
+  padding: 0.5rem 0.5rem;
+}
+
+.admin-sidebar:hover .sidebar-nav {
+  padding: 0.75rem;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MAGIC CARD — Mouse-tracking glow & tilt for bento tiles
+   ═══════════════════════════════════════════════════════════ */
+
+.magic-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+  --glow-x: 50%;
+  --glow-y: 50%;
+  --glow-opacity: 0;
+}
+
+/* Border glow — radial gradient mask that follows the cursor */
+.magic-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  background: radial-gradient(
+    var(--mc-radius, 300px) circle at var(--glow-x) var(--glow-y),
+    rgba(var(--mc-glow-color, 230, 57, 70), 0.7) 0%,
+    rgba(var(--mc-glow-color, 230, 57, 70), 0.3) 30%,
+    transparent 60%
+  );
+  border-radius: inherit;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: var(--glow-opacity);
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+/* Inner spotlight glow */
+.magic-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    var(--mc-radius, 300px) circle at var(--glow-x) var(--glow-y),
+    rgba(var(--mc-glow-color, 230, 57, 70), 0.06) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  opacity: var(--glow-opacity);
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.magic-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1), 0 0 30px rgba(var(--mc-glow-color, 230, 57, 70), 0.08);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DONOR CARD — Testprofile-inspired hover-expand design
+   ═══════════════════════════════════════════════════════════ */
+
+.donor-card {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 320px;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 3px;
+  position: relative;
+  box-shadow: 0 40px 30px -30px rgba(0,0,0,0.15);
+  transition: border-radius 0.5s ease-in-out;
+  cursor: pointer;
+}
+
+/* Blood group badge — top right, red bg */
+.donor-card-blood {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  font-family: 'Bebas Neue', serif;
+  font-size: 0.9rem;
+  padding: 2px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  background: var(--red);
+  color: #fff;
+}
+
+/* Availability indicator — top left */
+.donor-card-status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--card);
+  pointer-events: none;
+}
+
+/* Photo — use explicit top/left/width/height for smooth transition */
+.donor-card-pic {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  border-radius: 21px;
+  z-index: 1;
+  border: 0px solid transparent;
+  overflow: hidden;
+  transition: top 0.5s ease-in-out 0.2s,
+              left 0.5s ease-in-out 0.2s,
+              width 0.5s ease-in-out 0.2s,
+              height 0.5s ease-in-out 0.2s,
+              border-radius 0.5s ease-in-out 0.2s,
+              border 0.5s ease-in-out 0.2s,
+              box-shadow 0.5s ease-in-out 0.2s,
+              z-index 0.5s ease-in-out 0.2s;
+}
+
+.donor-card-pic img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-position: center top;
+  transition: transform 0.5s ease-in-out, object-position 0.5s ease-in-out;
+}
+
+.donor-card-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(230,57,70,0.08);
+}
+
+.donor-card-fallback span {
+  font-family: 'Bebas Neue', serif;
+  font-size: 4rem;
+  color: var(--red);
+}
+
+/* Bottom panel — slides up on card hover */
+.donor-card-bottom {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  right: 3px;
+  top: 82%;
+  border-radius: 21px;
+  z-index: 2;
+  background-color: var(--card);
+  background-image: linear-gradient(to right, rgba(230,57,70,0.2), rgba(230,57,70,0.05));
+  box-shadow: inset 0 5px 5px rgba(0,0,0,0.05);
+  overflow: hidden;
+  transition: top 0.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0s,
+              border-radius 0.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0s;
+}
+
+/* Premium grid overlay for the expanded card */
+.donor-card-bottom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background-image: 
+    linear-gradient(var(--red) 1px, transparent 1px), 
+    linear-gradient(90deg, var(--red) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.donor-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 1.2rem;
+  right: 1.2rem;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 1;
+}
+
+.donor-card-name {
+  display: block;
+  font-family: 'Economica', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.donor-card-id {
+  display: block;
+  font-family: monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.donor-card-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.donor-card-stats span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.donor-card-stats svg {
+  color: var(--red);
+  opacity: 0.8;
+}
+
+.donor-card-actions {
+  position: absolute;
+  bottom: 15px;
+  left: 1.2rem;
+  right: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1;
+}
+
+.donor-card-phone {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.donor-card-share {
+  display: flex;
+  gap: 6px;
+}
+
+.donor-card-share button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.donor-card-share button:hover {
+  transform: scale(1.1);
+  color: var(--red);
+}
+
+/* Hover effects */
+.donor-card:hover .donor-card-bottom {
+  top: 45%; 
+  border-radius: 24px 24px 21px 21px;
+}
+
+/* ── Mobile — always show bottom sliver ── */
+@media (max-width: 768px) {
+  .donor-card {
+    max-width: none;
+  }
+
+  .donor-card-bottom {
+    top: 75%;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   WAVECARDS (REQUEST PAGE)
+   ═══════════════════════════════════════════════════════════ */
+.req-wave-container {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0); 
+}
+
+.req-wave {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  left: 50%;
+  margin-left: -200px; /* Center horizontally exactly */
+  top: 15px; /* Push center down to expose the rotating top edge inside the card */
+  border-radius: 40%;
+  animation: req-wave-spin 15s infinite linear;
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: center center;
+}
+
+.req-wave:nth-child(2) {
+  top: 25px;
+  animation-duration: 22s;
+  border-radius: 43%;
+}
+
+.req-wave:nth-child(3) {
+  top: 35px;
+  animation-duration: 28s;
+  border-radius: 38%;
+}
+
+@keyframes req-wave-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Subtle organic gradient to enhance the fluid edge effect */
+.wave-critical {
+  background: linear-gradient(74deg, rgba(230,57,70,0.5), rgba(230,57,70,0.1));
+}
+.wave-active {
+  background: linear-gradient(74deg, rgba(234,179,8,0.5), rgba(234,179,8,0.1));
+}
+.wave-managed {
+  background: linear-gradient(74deg, rgba(34,197,94,0.5), rgba(34,197,94,0.1));
+}
+
+/* Harmonic Variation Offsets (Staggered to prevent grouped synchronicity) */
+.wave-active:nth-child(1) { animation-delay: 0s; }
+.wave-active:nth-child(2) { animation-delay: -7s; }
+.wave-active:nth-child(3) { animation-delay: -11s; }
+
+.wave-critical:nth-child(1) { animation-delay: -5s; }
+.wave-critical:nth-child(2) { animation-delay: -12s; }
+.wave-critical:nth-child(3) { animation-delay: -16s; }
+
+.wave-managed:nth-child(1) { animation-delay: -10s; }
+.wave-managed:nth-child(2) { animation-delay: -17s; }
+.wave-managed:nth-child(3) { animation-delay: -21s; }
+
+.donor-card-stats span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.donor-card-stats svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+/* Action bar at bottom */
+.donor-card-actions {
+  position: absolute;
+  bottom: 0.8rem;
+  left: 1.2rem;
+  right: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1;
+}
+
+.donor-card-phone {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.donor-card-phone a {
+  color: var(--text-muted) !important;
+}
+.donor-card-phone a:hover {
+  color: var(--red) !important;
+}
+
+.donor-card-share {
+  display: flex;
+  gap: 6px;
+}
+
+.donor-card-share button {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.donor-card-share button:hover {
+  color: var(--red);
+  transform: scale(1.15);
+}
+
+@keyframes req-wave-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+/* ── Hover states ── */
+
+.donor-card:hover {
+  border-top-left-radius: 40px;
+}
+
+.donor-card:hover .donor-card-bottom {
+  top: 20%;
+  border-radius: 60px 21px 21px 21px;
+  transition: top 0.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.2s,
+              border-radius 0.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.2s;
+}
+
+/* Smooth shrink: explicit properties instead of 'all' */
+.donor-card:hover .donor-card-pic {
+  width: 80px;
+  height: 80px;
+  top: 10px;
+  left: 10px;
+  border-radius: 50%;
+  z-index: 3;
+  border: 5px solid color-mix(in srgb, var(--red) 70%, #fff);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+  transition: top 0.5s ease-in-out,
+              left 0.5s ease-in-out,
+              width 0.5s ease-in-out,
+              height 0.5s ease-in-out,
+              border-radius 0.5s ease-in-out,
+              border 0.5s ease-in-out,
+              box-shadow 0.5s ease-in-out,
+              z-index 0.5s ease-in-out 0.1s;
+}
+
+/* Zoom ONLY when hovering the shrunk picture, NOT the card */
+.donor-card:hover .donor-card-pic:hover {
+  transform: scale(1.3);
+  border-radius: 0;
+}
+
+.donor-card:hover .donor-card-pic:hover img {
+  transform: scale(2.5);
+  object-position: center 25%;
+}
+
+/* ── Mobile — always show bottom sliver ── */
+@media (max-width: 768px) {
+  .donor-card {
+    max-width: none;
+  }
+
+/* ═══════════════════════════════════════════════════════════
+   WAVECARDS (REQUEST PAGE)
+   ═══════════════════════════════════════════════════════════ */
+.req-wave-container {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate; /* Create stacking context */
+  transform: translateZ(0); /* Force hardware accel */
+}
+
+.req-wave {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  opacity: 0.6;
+  left: 50%;
+  top: 50%;
+  /* Removed base transforms/margins: Centering is handled dynamically in keyframes */
+  border-radius: 40%;
+  animation: req-wave-spin 15s infinite linear;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure waves cover larger cards on desktop without stretching */
+@media (min-width: 768px) {
+  .req-wave {
+    width: 400px;
+    height: 400px;
+  }
+}
+
+.req-wave:nth-child(2) {
+  animation-duration: 22s;
+  opacity: 0.45;
+  border-radius: 43%;
+}
+
+.req-wave:nth-child(3) {
+  animation-duration: 28s;
+  opacity: 0.3;
+  border-radius: 38%;
+}
+
+@keyframes req-wave-spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Fixed RGBA to ensure it looks identical in Light and Dark Mode */
+.wave-critical {
+  background: linear-gradient(744deg, rgba(230,57,70,0.8), rgba(239,68,68,0.4) 60%, transparent);
+}
+.wave-active {
+  background: linear-gradient(744deg, rgba(234,179,8,0.8), rgba(250,204,21,0.4) 60%, transparent);
+}
+.wave-managed {
+  background: linear-gradient(744deg, rgba(34,197,94,0.8), rgba(74,222,128,0.4) 60%, transparent);
+}
+
+  .donor-card-bottom {
+    top: 75%;
+  }
+  .donor-card-content {
+    height: 160px;
+  }
+}
+

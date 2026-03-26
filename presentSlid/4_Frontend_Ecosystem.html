@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Frontend System &amp; Ecosystem</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;800&amp;family=Inter:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#e7e5e4",
+                        "surface-container-high": "#202020",
+                        "secondary-dim": "#9f9d9d",
+                        "surface-variant": "#262626",
+                        "on-surface": "#e7e5e4",
+                        "on-error-container": "#ff9993",
+                        "secondary-fixed-dim": "#d6d4d3",
+                        "surface-dim": "#0e0e0e",
+                        "surface": "#0e0e0e",
+                        "secondary": "#9f9d9d",
+                        "surface-container-lowest": "#000000",
+                        "tertiary-container": "#e5ecee",
+                        "primary-container": "#00513c",
+                        "tertiary-fixed": "#eef5f7",
+                        "tertiary-fixed-dim": "#e0e6e9",
+                        "on-secondary": "#202020",
+                        "background": "#0e0e0e",
+                        "surface-tint": "#00e1ab",
+                        "error": "#ee7d77",
+                        "inverse-primary": "#006c51",
+                        "tertiary": "#f4fafd",
+                        "secondary-container": "#3c3b3b",
+                        "on-tertiary": "#596062",
+                        "on-tertiary-fixed-variant": "#606769",
+                        "on-secondary-fixed-variant": "#5c5b5b",
+                        "primary-dim": "#00d19f",
+                        "tertiary-dim": "#e2e9ec",
+                        "surface-container": "#1a1919",
+                        "on-primary": "#004a36",
+                        "on-secondary-fixed": "#403f3f",
+                        "on-error": "#490106",
+                        "on-secondary-container": "#c1bfbe",
+                        "surface-container-low": "#131313",
+                        "secondary-fixed": "#e5e2e1",
+                        "outline-variant": "#484848",
+                        "error-dim": "#bb5551",
+                        "on-tertiary-container": "#51585a",
+                        "primary-fixed-dim": "#00f0b7",
+                        "outline": "#767575",
+                        "surface-container-highest": "#262626",
+                        "on-primary-fixed": "#004935",
+                        "on-primary-container": "#00ecb3",
+                        "primary": "#00e1ab",
+                        "on-primary-fixed-variant": "#00694e",
+                        "on-tertiary-fixed": "#444b4d",
+                        "on-surface-variant": "#acabaa",
+                        "inverse-on-surface": "#565554",
+                        "inverse-surface": "#fcf8f8",
+                        "error-container": "#7f2927",
+                        "surface-bright": "#2c2c2c",
+                        "primary-fixed": "#36ffc4"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(38, 38, 38, 0.6);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #00e1ab 0%, #00513c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .architecture-grid {
+            background-image: radial-gradient(rgba(72, 72, 72, 0.15) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#0e0e0e]/80 backdrop-blur-2xl bg-[#131313]">
+<div class="flex justify-between items-center w-full px-6 md:px-12 h-20">
+<div class="flex items-center gap-4 cursor-pointer active:opacity-70">
+<span class="material-symbols-outlined text-[#00e1ab] text-2xl">terminal</span>
+<h1 class="text-[#00e1ab] font-black tracking-widest text-lg font-headline uppercase">FRONTEND_CORE_V3.0</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<span class="font-['Manrope'] tracking-tighter uppercase text-xs font-semibold text-[#e7e5e4]/50 hover:text-[#00e1ab] transition-all duration-300 cursor-pointer">Documentation</span>
+<span class="font-['Manrope'] tracking-tighter uppercase text-xs font-semibold text-[#e7e5e4]/50 hover:text-[#00e1ab] transition-all duration-300 cursor-pointer">Architecture</span>
+<div class="bg-surface-container-highest px-3 py-1 rounded-full">
+<span class="font-['Manrope'] tracking-tighter uppercase text-[10px] font-bold text-[#00e1ab]">STATUS: OPTIMIZED</span>
+</div>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 md:px-12 max-w-7xl mx-auto space-y-20 architecture-grid">
+<!-- Hero Section -->
+<section class="flex flex-col md:flex-row items-start justify-between py-12 gap-12">
+<div class="max-w-2xl">
+<p class="text-primary font-headline font-bold tracking-[0.3em] text-xs uppercase mb-4">Enterprise Framework</p>
+<h2 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tighter leading-tight mb-8">
+                    FRONTEND SYSTEM &amp; <br/>
+<span class="text-gradient">ECOSYSTEM</span>
+</h2>
+<p class="text-on-surface-variant text-lg md:text-xl max-w-lg leading-relaxed font-light">
+                    An architectural monograph on modern web engineering. Built for scale, optimized for performance, and localized for the world.
+                </p>
+</div>
+<div class="relative w-full md:w-1/3 aspect-square glass-panel rounded-xl overflow-hidden flex items-center justify-center p-8">
+<div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&amp;w=2070&amp;auto=format&amp;fit=crop')] bg-cover bg-center" data-alt="abstract mathematical visualization of interconnected nodes and lines representing a digital ecosystem on a dark background"></div>
+<div class="z-10 text-center space-y-4">
+<span class="material-symbols-outlined text-primary text-6xl">deployed_code</span>
+<div class="text-2xl font-headline font-bold text-on-surface">v14.2.0</div>
+<div class="text-xs tracking-widest text-on-surface-variant uppercase">Stable Release</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Key Features -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Feature 1: Next.js -->
+<div class="md:col-span-2 bg-surface-container-low p-10 rounded-xl flex flex-col justify-between min-h-[320px] group hover:bg-surface-container transition-colors duration-500">
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-weight="fill">layers</span>
+<h3 class="font-headline font-bold text-xl uppercase tracking-tight">App Router Architecture</h3>
+</div>
+<p class="text-on-surface-variant max-w-md">Orchestrating Client and Server components with seamless hydration and streaming capabilities.</p>
+</div>
+<div class="flex gap-4 mt-8">
+<div class="bg-surface-container-highest px-4 py-2 rounded-lg border-b border-primary/30 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Server Components</span>
+</div>
+<div class="bg-surface-container-highest px-4 py-2 rounded-lg border-b border-outline-variant/30 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Client Interaction</span>
+</div>
+</div>
+</div>
+<!-- Feature 2: Data Fetching -->
+<div class="bg-surface-container-highest p-10 rounded-xl flex flex-col gap-6">
+<span class="material-symbols-outlined text-primary text-4xl">speed</span>
+<div>
+<h3 class="font-headline font-bold text-xl mb-2">SSR / SSG / ISR</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Multi-layered data fetching strategies to ensure maximum performance and fresh content delivery.</p>
+</div>
+<div class="mt-auto space-y-2">
+<div class="h-1 bg-surface-container w-full rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[98%]"></div>
+</div>
+<div class="flex justify-between text-[10px] uppercase font-bold text-on-surface-variant">
+<span>LCP Performance</span>
+<span class="text-primary">0.8s</span>
+</div>
+</div>
+</div>
+<!-- Feature 3: Enterprise UI -->
+<div class="bg-surface-container-high p-10 rounded-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-4">grid_view</span>
+<h3 class="font-headline font-bold text-xl mb-2">Atomic Design</h3>
+<p class="text-sm text-on-surface-variant">Enterprise-level reusable components following strict design system tokens.</p>
+</div>
+<div class="flex -space-x-3 mt-6">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-xs">check_box_outline_blank</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-xs">radio_button_checked</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-xs">toggle_on</span>
+</div>
+</div>
+</div>
+<!-- Feature 4: Internationalization -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant/10 p-10 rounded-xl flex flex-col md:flex-row items-center gap-10">
+<div class="flex-1 space-y-4">
+<h3 class="font-headline font-bold text-2xl uppercase italic tracking-tighter">Local Reach</h3>
+<p class="text-on-surface-variant">Native localization with i18n routing, supporting native languages and regional formatting out of the box.</p>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-bold rounded">ENG</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-bold rounded">Bangla (BN)</span>
+</div>
+</div>
+<div class="w-full md:w-64 h-32 rounded-lg overflow-hidden relative grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-700">
+<img class="w-full h-full object-cover" data-alt="minimalist night map of the world with glowing connections between major tech hubs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeX92NNuRea7_WFtH-SgwQlXrivDVZtxjhTUD-TbFrqdv_tveQwQ8hsWicN8Cdhi1otCZG9_9ZBUPn67PjKcR5fGz1zwdXRDpTf0jn2CYBsvNP3EVrnqpfzaE4do0fXO0m3KkGACO2Tp8In4WQDf4nyArbvPLbvNxJcdACjzqQ5s2Gd1prDpc9ipBW3HSoKD8Ri8dhQPb1TwbFzJxGr8hlIjEO-5kxZs1B5LCv5XRVg_M4hnaXR-6cLxBDyBl7ILFFvE4x05zXOpVH"/>
+</div>
+</div>
+</section>
+<!-- Architecture Flow -->
+<section class="py-20">
+<div class="text-center mb-16">
+<h3 class="font-headline text-3xl font-extrabold uppercase tracking-tight mb-2">Architecture Flow</h3>
+<div class="h-1 w-20 bg-primary mx-auto"></div>
+</div>
+<div class="relative flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto">
+<!-- Step 1 -->
+<div class="flex flex-col items-center gap-4 text-center group">
+<div class="w-20 h-20 rounded-full border-2 border-outline-variant flex items-center justify-center glass-panel group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-3xl">dns</span>
+</div>
+<div>
+<div class="text-sm font-bold uppercase tracking-widest mb-1">SSR Engine</div>
+<p class="text-xs text-on-surface-variant max-w-[150px]">Pre-renders HTML on the edge</p>
+</div>
+</div>
+<div class="hidden md:block flex-1 h-[2px] bg-gradient-to-r from-outline-variant to-primary opacity-30"></div>
+<span class="material-symbols-outlined text-primary md:hidden">south</span>
+<!-- Step 2 -->
+<div class="flex flex-col items-center gap-4 text-center group">
+<div class="w-20 h-20 rounded-full border-2 border-primary flex items-center justify-center glass-panel shadow-[0_0_30px_rgba(0,225,171,0.2)]">
+<span class="material-symbols-outlined text-3xl text-primary">dynamic_form</span>
+</div>
+<div>
+<div class="text-sm font-bold uppercase tracking-widest mb-1 text-primary">Hydration</div>
+<p class="text-xs text-on-surface-variant max-w-[150px]">Injecting interactivity into static markup</p>
+</div>
+</div>
+<div class="hidden md:block flex-1 h-[2px] bg-gradient-to-r from-primary to-outline-variant opacity-30"></div>
+<span class="material-symbols-outlined text-primary md:hidden">south</span>
+<!-- Step 3 -->
+<div class="flex flex-col items-center gap-4 text-center group">
+<div class="w-20 h-20 rounded-full border-2 border-outline-variant flex items-center justify-center glass-panel group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-3xl">devices</span>
+</div>
+<div>
+<div class="text-sm font-bold uppercase tracking-widest mb-1">Active Client</div>
+<p class="text-xs text-on-surface-variant max-w-[150px]">Fully responsive ecosystem ready</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA/Footer Info -->
+<section class="border-t border-outline-variant/10 pt-20 pb-12 flex flex-col items-center text-center">
+<h4 class="font-headline text-5xl font-extrabold mb-6">READY FOR <span class="text-primary italic">PRODUCTION.</span></h4>
+<div class="flex gap-4">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-3 rounded-md font-bold uppercase tracking-widest text-xs hover:opacity-90 transition-opacity">Deploy Now</button>
+<button class="border border-outline-variant/30 text-on-surface px-8 py-3 rounded-md font-bold uppercase tracking-widest text-xs hover:bg-surface-container transition-colors">View Source</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-[#0e0e0e]/60 backdrop-blur-md bg-[#131313] shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+<div class="flex justify-around items-center w-full px-6 md:px-24 pb-8 h-24">
+<div class="text-[#00e1ab] border-t-2 border-[#00e1ab] pt-4 flex flex-col items-center gap-2 cursor-pointer scale-100 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-[0.2em] font-medium">Architecture</span>
+</div>
+<div class="text-[#e7e5e4]/40 pt-4 flex flex-col items-center gap-2 cursor-pointer hover:text-[#e7e5e4] transition-colors duration-200 scale-100 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">speed</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-[0.2em] font-medium">Optimization</span>
+</div>
+<div class="text-[#e7e5e4]/40 pt-4 flex flex-col items-center gap-2 cursor-pointer hover:text-[#e7e5e4] transition-colors duration-200 scale-100 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">rocket_launch</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-[0.2em] font-medium">Deployment</span>
+</div>
+<div class="text-[#e7e5e4]/40 pt-4 flex flex-col items-center gap-2 cursor-pointer hover:text-[#e7e5e4] transition-colors duration-200 scale-100 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-[0.2em] font-medium">Security</span>
+</div>
+</div>
+</nav>
+
+
+
+
+
+<!-- DOM_CLEANUP_START -->
+<script>
+    const prevSlide = '3_Backend_Security.html';
+    const nextSlide = '5_Core_CMS_Operations.html';
+
+    // 1. Keyboard & Presenter Remote Navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') {
+            if (nextSlide) window.location.href = nextSlide;
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            if (prevSlide) window.location.href = prevSlide;
+        }
+    });
+
+    // 2. Click Navigation (Clicking right 50% = Next, left 50% = Prev)
+    // We attach this to body so it doesn't interfere but guarantees organic slides progression.
+    document.body.addEventListener('click', (e) => {
+        // Ignore clicks if user is highlighting text
+        if (window.getSelection().toString().length > 0) return;
+        
+        if (e.clientX > window.innerWidth / 2) {
+             if (nextSlide) window.location.href = nextSlide;
+        } else {
+             if (prevSlide) window.location.href = prevSlide;
+        }
+    });
+
+    // 3. Purge Useless Buttons & Empty Links
+    document.querySelectorAll('button, div[role="button"], a').forEach(el => {
+        const tag = el.tagName.toLowerCase();
+        if (tag === 'button' || tag === 'div') {
+            el.remove(); 
+        } else if (tag === 'a') {
+            if (!el.href || el.href.endsWith('#') || el.href === window.location.href) {
+                el.remove();
+            }
+        }
+    });
+
+    // 4. Purge Unused/Placeholder Generic Cards & Text
+    // This finds nodes containing "Lorem ipsum" or generic UI placeholders, and removes them or their wrapper.
+    const sweepPlaceholders = () => {
+        const textElements = document.querySelectorAll('p, span, h1, h2, h3, h4, h5, h6, div');
+        textElements.forEach(el => {
+            // Only process leafs
+            if (el.children.length === 0 && el.innerText) {
+                const text = el.innerText.toLowerCase().trim();
+                if (
+                    text.includes('lorem ipsum') || 
+                    text.includes('enter your details') || 
+                    text.includes('description goes here') ||
+                    text === 'button'
+                ) {
+                    // It's generic! We hide it.
+                    el.style.display = 'none';
+                    // If it belongs to a generic card, let's try to clear the card's inner HTML to preserve layout block but remove content
+                    const parentCard = el.closest('div[style*="border"], div[class*="card"]');
+                    if(parentCard && parentCard !== document.body) {
+                        parentCard.innerHTML = '';
+                        parentCard.style.opacity = '0.05'; // leave a shadow of it for structural integrity
+                    }
+                }
+            }
+        });
+    }
+    
+    // Execute after a slight delay to ensure browser paints structure completely
+    setTimeout(sweepPlaceholders, 50);
+
+</script>
+<!-- DOM_CLEANUP_END -->
+</body></html>

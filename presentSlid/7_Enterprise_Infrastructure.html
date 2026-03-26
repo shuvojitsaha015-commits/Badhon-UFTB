@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#e0e6e9",
+              "on-tertiary-fixed-variant": "#606769",
+              "surface-container": "#1a1919",
+              "surface-container-highest": "#262626",
+              "on-tertiary-container": "#51585a",
+              "on-error": "#490106",
+              "primary-container": "#00513c",
+              "on-background": "#e7e5e4",
+              "secondary-fixed": "#e5e2e1",
+              "on-tertiary": "#596062",
+              "on-secondary-container": "#c1bfbe",
+              "surface-container-low": "#131313",
+              "tertiary-dim": "#e2e9ec",
+              "surface-dim": "#0e0e0e",
+              "primary-fixed-dim": "#00f0b7",
+              "secondary": "#9f9d9d",
+              "secondary-fixed-dim": "#d6d4d3",
+              "tertiary-fixed": "#eef5f7",
+              "on-primary-container": "#00ecb3",
+              "on-primary": "#004a36",
+              "on-surface-variant": "#acabaa",
+              "error-container": "#7f2927",
+              "on-secondary-fixed": "#403f3f",
+              "primary-fixed": "#36ffc4",
+              "outline-variant": "#484848",
+              "secondary-container": "#3c3b3b",
+              "on-error-container": "#ff9993",
+              "error": "#ee7d77",
+              "inverse-primary": "#006c51",
+              "surface-container-lowest": "#000000",
+              "tertiary-container": "#e5ecee",
+              "on-secondary": "#202020",
+              "outline": "#767575",
+              "inverse-on-surface": "#565554",
+              "tertiary": "#f4fafd",
+              "on-primary-fixed-variant": "#00694e",
+              "surface": "#0e0e0e",
+              "inverse-surface": "#fcf8f8",
+              "primary-dim": "#00d19f",
+              "surface-variant": "#262626",
+              "surface-bright": "#2c2c2c",
+              "primary": "#00e1ab",
+              "on-primary-fixed": "#004935",
+              "on-surface": "#e7e5e4",
+              "secondary-dim": "#9f9d9d",
+              "surface-container-high": "#202020",
+              "error-dim": "#bb5551",
+              "on-secondary-fixed-variant": "#5c5b5b",
+              "background": "#0e0e0e",
+              "surface-tint": "#00e1ab",
+              "on-tertiary-fixed": "#444b4d"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      .bg-blueprint {
+        background-image: linear-gradient(to right, rgba(72, 72, 72, 0.05) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(72, 72, 72, 0.05) 1px, transparent 1px);
+        background-size: 80px 80px;
+      }
+      .asymmetric-line {
+        width: 1px;
+        height: 300px;
+        background: linear-gradient(to bottom, transparent, #00e1ab, transparent);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary overflow-hidden">
+<!-- Top Navigation Anchor (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-[#0e0e0e]/60 backdrop-blur-xl flex justify-between items-center px-8 py-4 w-full shadow-[0_40px_80px_rgba(231,229,228,0.04)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#00e1ab]" data-icon="layers">layers</span>
+<span class="text-sm font-bold tracking-[0.2em] text-[#e7e5e4] uppercase">INFRASTRUCTURE_CORE_V4</span>
+</div>
+<nav class="hidden md:flex gap-10 items-center">
+<span class="text-xs font-manrope tracking-tight font-light text-[#767575] hover:text-[#00e1ab] transition-colors duration-300 cursor-pointer uppercase tracking-[0.15em]">Documentation</span>
+<span class="text-xs font-manrope tracking-tight font-light text-[#767575] hover:text-[#00e1ab] transition-colors duration-300 cursor-pointer uppercase tracking-[0.15em]">Systems</span>
+<span class="text-xs font-manrope tracking-tight font-light text-[#00e1ab] uppercase tracking-[0.15em]">Conclusion</span>
+</nav>
+</header>
+<main class="relative min-h-screen flex flex-col justify-center items-center px-6 md:px-24 bg-blueprint">
+<!-- Architectural Background Decorative Elements -->
+<div class="absolute inset-0 z-0 flex items-center justify-center opacity-20 pointer-events-none">
+<div class="w-full h-full max-w-7xl border-x border-outline-variant/10 relative">
+<!-- Vertical Accents -->
+<div class="absolute left-1/4 top-0 asymmetric-line opacity-30"></div>
+<div class="absolute right-1/4 bottom-0 asymmetric-line opacity-30 rotate-180"></div>
+</div>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<!-- Content Canvas -->
+<section class="relative z-10 w-full max-w-6xl flex flex-col items-center">
+<!-- Subtitle -->
+<div class="mb-6 flex items-center gap-4 animate-fade-in">
+<div class="h-[1px] w-12 bg-primary"></div>
+<p class="text-primary font-headline font-light tracking-[0.4em] text-xs md:text-sm uppercase">
+                    Badhon-UFTB
+                </p>
+<div class="h-[1px] w-12 bg-primary"></div>
+</div>
+<!-- Main Title -->
+<h1 class="font-headline font-extrabold text-5xl md:text-8xl tracking-tighter text-on-surface mb-12 text-center">
+                Enterprise <span class="text-outline-variant italic font-light">Infrastructure</span>
+</h1>
+<!-- Highlights Grid (Asymmetric) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-outline-variant/10 w-full max-w-4xl mb-24 overflow-hidden rounded-lg">
+<div class="bg-surface-container-low p-10 flex flex-col gap-4 group hover:bg-surface-container transition-colors duration-500">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="broadcast_on_home">broadcast_on_home</span>
+<h3 class="font-headline text-xl text-on-surface font-medium">Real-time Broadcast System Readiness</h3>
+<p class="text-secondary text-sm leading-relaxed max-w-xs">Engineered for sub-millisecond latency and continuous data synchronization across global edge nodes.</p>
+</div>
+<div class="bg-surface-container-low p-10 flex flex-col gap-4 group hover:bg-surface-container transition-colors duration-500">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="cloud_done">cloud_done</span>
+<h3 class="font-headline text-xl text-on-surface font-medium">Robust Cloud Hosting Architecture</h3>
+<p class="text-secondary text-sm leading-relaxed max-w-xs">Highly available, fault-tolerant ecosystems designed to scale with mission-critical enterprise demands.</p>
+</div>
+</div>
+<!-- CTA / Thank You Section -->
+<div class="flex flex-col items-center gap-8">
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+<div class="px-16 py-6 bg-surface-container-highest border-b border-primary/30 relative flex items-center justify-center">
+<span class="font-headline font-black text-4xl md:text-6xl tracking-[0.2em] text-on-surface uppercase italic">THANK YOU</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<p class="text-outline text-[10px] tracking-[0.5em] uppercase font-bold">End of Transmission</p>
+<div class="w-1 h-1 bg-primary rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Background Monolith Graphic (Right Aligned) -->
+<div class="absolute right-0 bottom-0 w-1/3 h-2/3 opacity-40 pointer-events-none translate-x-1/4 translate-y-1/4">
+<img class="w-full h-full object-cover grayscale mix-blend-screen" data-alt="Abstract architectural rendering of a sleek black server monolith with emerald glowing vents in a dark cavernous space with soft mist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCivTOsEGlf8x7kaMwUxN9iWhjM0fmGEW1Gv3OkVB8dRVrpZI9AFrs6gFe6zxpnOod2yCdMo26skRxCZJx6z-9MfiLlzkhXXRIHsbBuAq1AtD3EhlBYxExhfpq06Zr82DTTDdhMZ6FM1V1zuHPobqn9nqPvpIJmMhbrnEikivCI6goQlhPhg4W9xyKzxqvrRSh0E7zir9lJYVWpnghKKMsFH6C2k8c-hAzA2hsPy9XtEldeKypqwy2XXJMnOq_JBsahAyf0kP1ObJn"/>
+</div>
+</main>
+<!-- Navigation Shell (Bottom Component) -->
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex gap-8 items-center justify-center bg-[#262626]/60 backdrop-blur-2xl rounded-full px-6 py-3 w-auto min-w-[240px] shadow-2xl">
+<button class="material-symbols-outlined text-[#e7e5e4]/50 hover:text-[#00e1ab] hover:scale-110 transition-all duration-500 active:scale-95" data-icon="first_page">first_page</button>
+<button class="material-symbols-outlined text-[#e7e5e4]/50 hover:text-[#00e1ab] hover:scale-110 transition-all duration-500 active:scale-95" data-icon="navigate_before">navigate_before</button>
+<button class="material-symbols-outlined text-[#e7e5e4]/50 hover:text-[#00e1ab] hover:scale-110 transition-all duration-500 active:scale-95" data-icon="navigate_next">navigate_next</button>
+<button class="material-symbols-outlined text-[#00e1ab] scale-110 hover:text-[#00e1ab] hover:scale-110 transition-all duration-500 active:scale-95" data-icon="last_page">last_page</button>
+</nav>
+<!-- Side Decoration (Asymmetry) -->
+<div class="fixed left-8 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-12 items-center opacity-20">
+<span class="text-[10px] uppercase tracking-[1em] vertical-text text-on-surface font-light -rotate-180" style="writing-mode: vertical-rl;">CORE INFRASTRUCTURE PHASE IV</span>
+<div class="w-[1px] h-32 bg-outline-variant"></div>
+<span class="text-[10px] uppercase tracking-[1em] vertical-text text-primary font-bold -rotate-180" style="writing-mode: vertical-rl;">ACTIVE</span>
+</div>
+
+
+
+
+
+<!-- DOM_CLEANUP_START -->
+<script>
+    const prevSlide = '6_Future_Scalability.html';
+    const nextSlide = null;
+
+    // 1. Keyboard & Presenter Remote Navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') {
+            if (nextSlide) window.location.href = nextSlide;
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            if (prevSlide) window.location.href = prevSlide;
+        }
+    });
+
+    // 2. Click Navigation (Clicking right 50% = Next, left 50% = Prev)
+    // We attach this to body so it doesn't interfere but guarantees organic slides progression.
+    document.body.addEventListener('click', (e) => {
+        // Ignore clicks if user is highlighting text
+        if (window.getSelection().toString().length > 0) return;
+        
+        if (e.clientX > window.innerWidth / 2) {
+             if (nextSlide) window.location.href = nextSlide;
+        } else {
+             if (prevSlide) window.location.href = prevSlide;
+        }
+    });
+
+    // 3. Purge Useless Buttons & Empty Links
+    document.querySelectorAll('button, div[role="button"], a').forEach(el => {
+        const tag = el.tagName.toLowerCase();
+        if (tag === 'button' || tag === 'div') {
+            el.remove(); 
+        } else if (tag === 'a') {
+            if (!el.href || el.href.endsWith('#') || el.href === window.location.href) {
+                el.remove();
+            }
+        }
+    });
+
+    // 4. Purge Unused/Placeholder Generic Cards & Text
+    // This finds nodes containing "Lorem ipsum" or generic UI placeholders, and removes them or their wrapper.
+    const sweepPlaceholders = () => {
+        const textElements = document.querySelectorAll('p, span, h1, h2, h3, h4, h5, h6, div');
+        textElements.forEach(el => {
+            // Only process leafs
+            if (el.children.length === 0 && el.innerText) {
+                const text = el.innerText.toLowerCase().trim();
+                if (
+                    text.includes('lorem ipsum') || 
+                    text.includes('enter your details') || 
+                    text.includes('description goes here') ||
+                    text === 'button'
+                ) {
+                    // It's generic! We hide it.
+                    el.style.display = 'none';
+                    // If it belongs to a generic card, let's try to clear the card's inner HTML to preserve layout block but remove content
+                    const parentCard = el.closest('div[style*="border"], div[class*="card"]');
+                    if(parentCard && parentCard !== document.body) {
+                        parentCard.innerHTML = '';
+                        parentCard.style.opacity = '0.05'; // leave a shadow of it for structural integrity
+                    }
+                }
+            }
+        });
+    }
+    
+    // Execute after a slight delay to ensure browser paints structure completely
+    setTimeout(sweepPlaceholders, 50);
+
+</script>
+<!-- DOM_CLEANUP_END -->
+</body></html>

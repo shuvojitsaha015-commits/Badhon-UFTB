@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BADHON-UFTB v2.4 | Future Scalability</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container": "#1a1919",
+              "secondary-fixed": "#e5e2e1",
+              "on-tertiary-fixed": "#444b4d",
+              "primary-container": "#00513c",
+              "on-primary-container": "#00ecb3",
+              "surface-dim": "#0e0e0e",
+              "on-surface": "#e7e5e4",
+              "primary": "#00e1ab",
+              "on-secondary-fixed": "#403f3f",
+              "surface-tint": "#00e1ab",
+              "surface-bright": "#2c2c2c",
+              "error": "#ee7d77",
+              "primary-fixed": "#36ffc4",
+              "secondary": "#9f9d9d",
+              "outline-variant": "#484848",
+              "on-primary": "#004a36",
+              "primary-dim": "#00d19f",
+              "on-error-container": "#ff9993",
+              "inverse-primary": "#006c51",
+              "inverse-surface": "#fcf8f8",
+              "inverse-on-surface": "#565554",
+              "tertiary-fixed": "#eef5f7",
+              "primary-fixed-dim": "#00f0b7",
+              "error-container": "#7f2927",
+              "surface-container-highest": "#262626",
+              "surface-container-low": "#131313",
+              "on-surface-variant": "#acabaa",
+              "secondary-container": "#3c3b3b",
+              "surface-variant": "#262626",
+              "on-secondary-fixed-variant": "#5c5b5b",
+              "tertiary-fixed-dim": "#e0e6e9",
+              "tertiary-container": "#e5ecee",
+              "surface-container-high": "#202020",
+              "surface": "#0e0e0e",
+              "tertiary": "#f4fafd",
+              "on-tertiary-fixed-variant": "#606769",
+              "secondary-dim": "#9f9d9d",
+              "on-error": "#490106",
+              "background": "#0e0e0e",
+              "secondary-fixed-dim": "#d6d4d3",
+              "on-tertiary-container": "#51585a",
+              "on-secondary": "#202020",
+              "error-dim": "#bb5551",
+              "on-secondary-container": "#c1bfbe",
+              "on-primary-fixed": "#004935",
+              "on-tertiary": "#596062",
+              "on-primary-fixed-variant": "#00694e",
+              "surface-container-lowest": "#000000",
+              "outline": "#767575",
+              "tertiary-dim": "#e2e9ec",
+              "on-background": "#e7e5e4"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(38, 38, 38, 0.6);
+            backdrop-filter: blur(40px);
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #e7e5e4;
+            overflow-x: hidden;
+        }
+        /* Custom Architectural Grid */
+        .blueprint-bg {
+            background-image: radial-gradient(circle at 2px 2px, #484848 1px, transparent 0);
+            background-size: 48px 48px;
+            opacity: 0.1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-[#0e0e0e]/60 backdrop-blur-3xl flex justify-between items-center px-12 py-6 w-full shadow-[0_40px_80px_rgba(231,229,228,0.04)]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#00e1ab]" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<span class="text-[#00e1ab] font-bold tracking-widest text-xs uppercase">BADHON-UFTB v2.4</span>
+</div>
+<div class="flex items-center gap-8">
+<nav class="hidden md:flex gap-8 font-['Manrope'] tracking-[-0.02em] font-light text-sm">
+<a class="text-[#00e1ab] hover:text-[#00e1ab] transition-colors duration-300" href="#">FUTURE SCALABILITY</a>
+<a class="text-[#767575] hover:text-[#00e1ab] transition-colors duration-300" href="#">ARCHITECTURE</a>
+<a class="text-[#767575] hover:text-[#00e1ab] transition-colors duration-300" href="#">RESOURCES</a>
+</nav>
+<div class="px-3 py-1 bg-primary-container/20 rounded-full">
+<span class="text-[#00e1ab] font-['Manrope'] tracking-[-0.02em] font-light text-sm">API ACTIVE</span>
+</div>
+</div>
+</header>
+<main class="relative min-h-screen pt-32 pb-48 px-8 md:px-24">
+<!-- Background Architectural Elements -->
+<div class="fixed inset-0 blueprint-bg pointer-events-none"></div>
+<div class="fixed -top-24 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="fixed top-1/2 -left-48 w-[600px] h-[600px] bg-primary-container/10 rounded-full blur-[160px] pointer-events-none"></div>
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Headline Section (Editorial Asymmetry) -->
+<div class="lg:col-span-7 space-y-12">
+<div class="space-y-4">
+<p class="font-headline text-primary tracking-[0.2em] text-sm font-bold uppercase">Mobile &amp; API Ecosystem</p>
+<h1 class="font-headline text-6xl md:text-8xl font-extrabold tracking-tighter leading-[0.95] text-on-surface">
+                        FUTURE<br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-br from-primary to-primary-container">SCALABILITY</span>
+</h1>
+</div>
+<div class="max-w-xl">
+<p class="text-lg md:text-xl text-on-surface-variant font-light leading-relaxed">
+                        A native-first integration strategy leveraging our production-ready REST &amp; GraphQL headless architecture. Built for sub-100ms response times at global scale.
+                    </p>
+</div>
+<div class="flex flex-wrap gap-6 pt-4">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-4 rounded-md font-headline font-bold text-sm tracking-widest uppercase hover:opacity-90 transition-all active:scale-95">
+                        EXPLORE DOCUMENTATION
+                    </button>
+<button class="border border-outline/20 text-on-surface px-8 py-4 rounded-md font-headline font-bold text-sm tracking-widest uppercase hover:bg-surface-container-high transition-all">
+                        VIEW API REFS
+                    </button>
+</div>
+</div>
+<!-- Visualization Section -->
+<div class="lg:col-span-5 relative">
+<div class="relative w-full aspect-square flex items-center justify-center">
+<!-- Abstract Phone Frame 1 -->
+<div class="absolute w-64 h-[500px] bg-surface-container-high rounded-[3rem] border border-outline-variant/10 shadow-2xl rotate-[-12deg] -translate-x-12 z-10 overflow-hidden">
+<div class="w-full h-full bg-gradient-to-b from-surface-container-highest to-surface">
+<div class="p-6 space-y-4 opacity-40">
+<div class="h-4 w-1/2 bg-outline-variant rounded-full"></div>
+<div class="h-32 w-full bg-outline-variant rounded-xl"></div>
+<div class="grid grid-cols-2 gap-4">
+<div class="h-20 bg-outline-variant rounded-xl"></div>
+<div class="h-20 bg-outline-variant rounded-xl"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Abstract Phone Frame 2 (Primary focus) -->
+<div class="absolute w-64 h-[500px] glass-panel rounded-[3rem] border border-primary/20 shadow-[0_0_80px_rgba(0,225,171,0.1)] rotate-[6deg] translate-x-12 z-20 overflow-hidden flex flex-col items-center justify-center text-center p-8">
+<span class="material-symbols-outlined text-primary text-6xl mb-6" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<div class="h-1 w-24 bg-primary rounded-full mb-4"></div>
+<p class="font-headline font-bold text-on-surface text-lg">REAL-TIME DATA</p>
+<p class="text-xs text-on-surface-variant mt-2 font-body">Sub-100ms latency stream via Edge Nodes</p>
+</div>
+<!-- Connection Visualization -->
+<div class="absolute inset-0 z-0 flex items-center justify-center opacity-30">
+<div class="w-full h-full relative">
+<svg class="w-full h-full" viewbox="0 0 400 400">
+<circle class="text-primary" cx="200" cy="200" fill="none" r="150" stroke="currentColor" stroke-dasharray="10 10" stroke-width="0.5"></circle>
+<circle class="text-primary" cx="50" cy="100" fill="currentColor" r="4"></circle>
+<circle class="text-primary" cx="350" cy="300" fill="currentColor" r="4"></circle>
+<circle class="text-primary" cx="300" cy="50" fill="currentColor" r="4"></circle>
+<path class="text-primary" d="M50 100 Q 200 200 350 300" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+<path class="text-primary" d="M300 50 Q 200 200 50 100" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Metric Cards Grid (Bottom) -->
+<section class="mt-32 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Metric 1 -->
+<div class="bg-surface-container-low p-8 border-l border-primary/20 hover:bg-surface-container-high transition-colors group">
+<p class="text-primary font-headline font-bold text-3xl mb-1">&lt; 100ms</p>
+<p class="text-on-surface-variant font-label text-xs tracking-widest uppercase">Response Latency</p>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-low p-8 border-l border-primary/20 hover:bg-surface-container-high transition-colors group">
+<p class="text-primary font-headline font-bold text-3xl mb-1">99.9%</p>
+<p class="text-on-surface-variant font-label text-xs tracking-widest uppercase">Uptime Target</p>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-low p-8 border-l border-primary/20 hover:bg-surface-container-high transition-colors group">
+<p class="text-primary font-headline font-bold text-3xl mb-1">TYPE-SAFE</p>
+<p class="text-on-surface-variant font-label text-xs tracking-widest uppercase">SDK Architecture</p>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface-container-low p-8 border-l border-primary/20 hover:bg-surface-container-high transition-colors group">
+<p class="text-primary font-headline font-bold text-3xl mb-1">GLOBAL</p>
+<p class="text-on-surface-variant font-label text-xs tracking-widest uppercase">Edge Deployment</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-12 z-50 bg-[#131313]/80 backdrop-blur-2xl rounded-full px-8 py-4 shadow-2xl">
+<a class="text-[#e7e5e4]/40 hover:text-[#e7e5e4] transition-all duration-500 active:scale-90" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="keyboard_arrow_left">keyboard_arrow_left</span>
+</a>
+<a class="text-[#e7e5e4]/40 hover:text-[#e7e5e4] transition-all duration-500 active:scale-90" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="stop_circle">stop_circle</span>
+</a>
+<a class="text-[#00e1ab] scale-110 transition-all duration-500 active:scale-90" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</a>
+<a class="text-[#e7e5e4]/40 hover:text-[#e7e5e4] transition-all duration-500 active:scale-90" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="analytics">analytics</span>
+</a>
+<a class="text-[#e7e5e4]/40 hover:text-[#e7e5e4] transition-all duration-500 active:scale-90" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="keyboard_arrow_right">keyboard_arrow_right</span>
+</a>
+</nav>
+<!-- Floating UI Decoration -->
+<div class="fixed bottom-12 right-12 hidden xl:block">
+<div class="flex items-center gap-3 bg-surface-container-highest/40 border border-outline-variant/20 px-4 py-2 rounded-full backdrop-blur-md">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-[10px] text-on-surface-variant tracking-[0.2em] font-medium uppercase font-label">Production Stream Active</span>
+</div>
+</div>
+
+
+
+
+
+<!-- DOM_CLEANUP_START -->
+<script>
+    const prevSlide = '5_Core_CMS_Operations.html';
+    const nextSlide = '7_Enterprise_Infrastructure.html';
+
+    // 1. Keyboard & Presenter Remote Navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') {
+            if (nextSlide) window.location.href = nextSlide;
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            if (prevSlide) window.location.href = prevSlide;
+        }
+    });
+
+    // 2. Click Navigation (Clicking right 50% = Next, left 50% = Prev)
+    // We attach this to body so it doesn't interfere but guarantees organic slides progression.
+    document.body.addEventListener('click', (e) => {
+        // Ignore clicks if user is highlighting text
+        if (window.getSelection().toString().length > 0) return;
+        
+        if (e.clientX > window.innerWidth / 2) {
+             if (nextSlide) window.location.href = nextSlide;
+        } else {
+             if (prevSlide) window.location.href = prevSlide;
+        }
+    });
+
+    // 3. Purge Useless Buttons & Empty Links
+    document.querySelectorAll('button, div[role="button"], a').forEach(el => {
+        const tag = el.tagName.toLowerCase();
+        if (tag === 'button' || tag === 'div') {
+            el.remove(); 
+        } else if (tag === 'a') {
+            if (!el.href || el.href.endsWith('#') || el.href === window.location.href) {
+                el.remove();
+            }
+        }
+    });
+
+    // 4. Purge Unused/Placeholder Generic Cards & Text
+    // This finds nodes containing "Lorem ipsum" or generic UI placeholders, and removes them or their wrapper.
+    const sweepPlaceholders = () => {
+        const textElements = document.querySelectorAll('p, span, h1, h2, h3, h4, h5, h6, div');
+        textElements.forEach(el => {
+            // Only process leafs
+            if (el.children.length === 0 && el.innerText) {
+                const text = el.innerText.toLowerCase().trim();
+                if (
+                    text.includes('lorem ipsum') || 
+                    text.includes('enter your details') || 
+                    text.includes('description goes here') ||
+                    text === 'button'
+                ) {
+                    // It's generic! We hide it.
+                    el.style.display = 'none';
+                    // If it belongs to a generic card, let's try to clear the card's inner HTML to preserve layout block but remove content
+                    const parentCard = el.closest('div[style*="border"], div[class*="card"]');
+                    if(parentCard && parentCard !== document.body) {
+                        parentCard.innerHTML = '';
+                        parentCard.style.opacity = '0.05'; // leave a shadow of it for structural integrity
+                    }
+                }
+            }
+        });
+    }
+    
+    // Execute after a slight delay to ensure browser paints structure completely
+    setTimeout(sweepPlaceholders, 50);
+
+</script>
+<!-- DOM_CLEANUP_END -->
+</body></html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#0e0e0e",
+              "inverse-on-surface": "#565554",
+              "surface-container-lowest": "#000000",
+              "primary": "#00e1ab",
+              "on-primary": "#004a36",
+              "primary-fixed": "#36ffc4",
+              "surface-container-highest": "#262626",
+              "on-surface": "#e7e5e4",
+              "on-tertiary": "#596062",
+              "primary-fixed-dim": "#00f0b7",
+              "on-error-container": "#ff9993",
+              "on-surface-variant": "#acabaa",
+              "primary-container": "#00513c",
+              "surface-container-low": "#131313",
+              "on-tertiary-container": "#51585a",
+              "tertiary-fixed": "#eef5f7",
+              "error-container": "#7f2927",
+              "on-secondary": "#202020",
+              "secondary-fixed": "#e5e2e1",
+              "on-secondary-fixed-variant": "#5c5b5b",
+              "secondary-fixed-dim": "#d6d4d3",
+              "surface-container-high": "#202020",
+              "primary-dim": "#00d19f",
+              "on-primary-container": "#00ecb3",
+              "on-background": "#e7e5e4",
+              "error": "#ee7d77",
+              "inverse-surface": "#fcf8f8",
+              "on-tertiary-fixed-variant": "#606769",
+              "on-secondary-container": "#c1bfbe",
+              "tertiary-fixed-dim": "#e0e6e9",
+              "surface-bright": "#2c2c2c",
+              "on-primary-fixed-variant": "#00694e",
+              "on-tertiary-fixed": "#444b4d",
+              "tertiary-dim": "#e2e9ec",
+              "surface-variant": "#262626",
+              "secondary": "#9f9d9d",
+              "secondary-container": "#3c3b3b",
+              "tertiary": "#f4fafd",
+              "surface-container": "#1a1919",
+              "surface": "#0e0e0e",
+              "background": "#0e0e0e",
+              "secondary-dim": "#9f9d9d",
+              "tertiary-container": "#e5ecee",
+              "inverse-primary": "#006c51",
+              "on-secondary-fixed": "#403f3f",
+              "outline-variant": "#484848",
+              "on-error": "#490106",
+              "outline": "#767575",
+              "error-dim": "#bb5551",
+              "surface-tint": "#00e1ab",
+              "on-primary-fixed": "#004935"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-card {
+            background: rgba(38, 38, 38, 0.6);
+            backdrop-filter: blur(30px);
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #e7e5e4;
+            overflow-x: hidden;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full border-b border-[#484848]/15 bg-[#0e0e0e]/60 backdrop-blur-xl z-[100] flex justify-between items-center px-8 h-20 shadow-[0_40px_80px_rgba(231,229,228,0.04)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#00e1ab]" data-icon="security">security</span>
+<span class="text-xl font-black text-[#e7e5e4] tracking-widest font-headline">SYSTEM_CORE_V2.4</span>
+</div>
+<div class="hidden md:flex gap-10 items-center">
+<a class="text-[#00e1ab] font-bold font-headline tracking-tighter uppercase text-sm" href="#">ARCHITECTURE</a>
+<a class="text-[#767575] hover:text-[#00e1ab] transition-colors duration-300 font-headline tracking-tighter uppercase text-sm" href="#">ENCRYPTION</a>
+<a class="text-[#767575] hover:text-[#00e1ab] transition-colors duration-300 font-headline tracking-tighter uppercase text-sm" href="#">PROTOCOL</a>
+<a class="text-[#767575] hover:text-[#00e1ab] transition-colors duration-300 font-headline tracking-tighter uppercase text-sm" href="#">VALIDATION</a>
+</div>
+<div class="text-[#00e1ab] font-bold font-headline tracking-tighter uppercase text-xs border border-[#00e1ab]/30 px-3 py-1 rounded-sm">
+            STATUS: ENCRYPTED
+        </div>
+</nav>
+<main class="pt-32 pb-40 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto min-h-screen">
+<!-- Hero Editorial Section -->
+<header class="mb-24 relative">
+<div class="absolute -top-20 -left-20 w-64 h-64 bg-primary/10 blur-[120px] rounded-full"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+<div class="lg:col-span-8">
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter leading-none mb-6">
+                        BACKEND <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container">&amp; SECURITY</span>
+</h1>
+<p class="font-body text-lg md:text-xl text-on-surface-variant max-w-2xl leading-relaxed">
+                        An immutable fortress architecture for Next.js enterprise applications, merging high-performance edge computing with multi-layer cryptographic verification.
+                    </p>
+</div>
+<div class="lg:col-span-4 flex justify-end">
+<div class="text-right border-l border-outline-variant/30 pl-8 py-2">
+<p class="text-[10px] uppercase tracking-[0.3em] text-outline mb-2">Protocol Layer</p>
+<p class="font-headline font-bold text-2xl tracking-tighter">AES-256-GCM</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Bento Grid: Core Pillars -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
+<!-- RBAC Card -->
+<div class="bg-surface-container-low p-8 rounded-lg flex flex-col justify-between group hover:bg-surface-container-high transition-colors duration-500 min-h-[400px]">
+<div>
+<div class="mb-8 flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="layers">layers</span>
+<span class="text-[10px] font-headline font-bold text-outline py-1 px-2 border border-outline-variant/20">MODULE 01</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">Role-Based Access Control (RBAC)</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                        Granular permission layers designed for hyper-scalable organizational structures. Sub-resource isolation ensures users only interact with authorized data clusters.
+                    </p>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-xs text-on-surface/80">
+<span class="w-1 h-1 bg-primary rounded-full"></span>
+                            Hierarchical inheritance models
+                        </li>
+<li class="flex items-center gap-3 text-xs text-on-surface/80">
+<span class="w-1 h-1 bg-primary rounded-full"></span>
+                            Dynamic permission re-evaluations
+                        </li>
+<li class="flex items-center gap-3 text-xs text-on-surface/80">
+<span class="w-1 h-1 bg-primary rounded-full"></span>
+                            Attribute-based constraints
+                        </li>
+</ul>
+</div>
+<div class="pt-8 border-t border-outline-variant/10">
+<div class="flex items-center gap-2 text-primary text-[10px] font-bold tracking-widest uppercase">
+<span>Architecture Status</span>
+<span class="h-px flex-1 bg-primary/20"></span>
+<span>Active</span>
+</div>
+</div>
+</div>
+<!-- Auth Layer Card -->
+<div class="bg-surface-container-low p-8 rounded-lg flex flex-col justify-between group hover:bg-surface-container-high transition-colors duration-500 min-h-[400px]">
+<div>
+<div class="mb-8 flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="text-[10px] font-headline font-bold text-outline py-1 px-2 border border-outline-variant/20">MODULE 02</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">Robust Authentication Layer</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                        Advanced JWT implementation with stateless session persistence. Multi-factor challenges integrated at the edge for zero-latency verification workflows.
+                    </p>
+<div class="bg-surface-container-lowest p-4 rounded mb-4">
+<div class="flex gap-2 items-center mb-2">
+<div class="w-2 h-2 rounded-full bg-primary/40"></div>
+<span class="text-[9px] uppercase tracking-tighter font-headline text-outline">Session Token Hash</span>
+</div>
+<p class="text-[10px] font-mono text-on-surface-variant truncate">sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3...</p>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant/10">
+<div class="flex items-center gap-2 text-primary text-[10px] font-bold tracking-widest uppercase">
+<span>Persistence Policy</span>
+<span class="h-px flex-1 bg-primary/20"></span>
+<span>7-Day Rotate</span>
+</div>
+</div>
+</div>
+<!-- Middleware API Security -->
+<div class="bg-surface-container-low p-8 rounded-lg flex flex-col justify-between group hover:bg-surface-container-high transition-colors duration-500 min-h-[400px]">
+<div>
+<div class="mb-8 flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="terminal">terminal</span>
+<span class="text-[10px] font-headline font-bold text-outline py-1 px-2 border border-outline-variant/20">MODULE 03</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">Middleware API Security</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                        Edge-runtime protection utilizing Next.js middleware. Intercepts every request for real-time threat detection, rate-limiting, and header sanitization.
+                    </p>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-[11px]">
+<span class="text-outline">Latency Overhead</span>
+<span class="text-primary font-bold">&lt; 50ms</span>
+</div>
+<div class="w-full bg-outline-variant/20 h-1 rounded-full overflow-hidden">
+<div class="bg-primary w-1/4 h-full"></div>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant/10">
+<div class="flex items-center gap-2 text-primary text-[10px] font-bold tracking-widest uppercase">
+<span>Runtime Engine</span>
+<span class="h-px flex-1 bg-primary/20"></span>
+<span>V8 Edge</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Deep Dive: Asymmetric Layout -->
+<section class="mb-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<div class="lg:col-span-5 order-2 lg:order-1">
+<div class="relative rounded-xl overflow-hidden aspect-[4/5] bg-surface-container-lowest">
+<div class="absolute inset-0 bg-gradient-to-tr from-surface-container-lowest via-transparent to-primary/10"></div>
+<img alt="Data Center Server Rack" class="w-full h-full object-cover mix-blend-luminosity opacity-40" data-alt="Close-up of sleek professional data center server racks with blue and green status LEDs in a dark obsidian-themed environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG662KKQkKCZEdzScJN76JZpMtJBeDEiJIreorTBX2SUZoj--hf0ws0qimw4VTdn9t-lbZFAxsh9QneuPPw71y2Q462jDb6skhcDOWebm_yDM_FwNX2YdbBzXq09A61gJExxxVFbs-_FKWM-hh4fz5wytrY4WsgNCC9oa-QFJLwBxbc8qMZh1OmL14pRxXhh4S7SnZFfrCf2Zol612lp-mROENLpUu9uMin07imOadGvqZpvwkMOWLGaTZqiTds1Rm2kom1Ny_OuAj"/>
+<div class="absolute inset-0 flex flex-col justify-end p-10">
+<div class="glass-card p-6 border border-outline-variant/10 rounded-lg">
+<p class="text-primary text-[10px] font-bold tracking-[0.2em] uppercase mb-2">Hardware Integrity</p>
+<h4 class="font-headline text-xl font-bold mb-2 tracking-tight">Zero-Trust Perimeter</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Infrastructure hardened at the hardware level with secure boot and remote attestation.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 order-1 lg:order-2 self-center">
+<span class="text-primary text-xs font-bold tracking-[0.4em] uppercase block mb-6">Security Lifecycle</span>
+<h2 class="font-headline text-4xl md:text-5xl font-extrabold tracking-tighter mb-8 leading-tight">
+                        ENCRYPTED FROM <br/>COLD STORAGE TO <br/>THE EDGE.
+                    </h2>
+<div class="space-y-12">
+<div class="flex gap-6">
+<span class="font-headline font-black text-outline-variant/30 text-5xl">01</span>
+<div>
+<h5 class="font-headline font-bold text-lg mb-2 uppercase tracking-wide">In-Flight Protection</h5>
+<p class="text-on-surface-variant text-sm leading-relaxed">Automatic TLS 1.3 termination with perfect forward secrecy enforced across all internal and external network hops.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<span class="font-headline font-black text-outline-variant/30 text-5xl">02</span>
+<div>
+<h5 class="font-headline font-bold text-lg mb-2 uppercase tracking-wide">Database Masking</h5>
+<p class="text-on-surface-variant text-sm leading-relaxed">Automated PII detection and field-level encryption ensure data remains unreadable even in the event of a breach.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<span class="font-headline font-black text-outline-variant/30 text-5xl">03</span>
+<div>
+<h5 class="font-headline font-bold text-lg mb-2 uppercase tracking-wide">Threat Intel Mirroring</h5>
+<p class="text-on-surface-variant text-sm leading-relaxed">Continuous sync with global threat databases to proactively block emerging CVE patterns at the ingress level.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Validation Callout -->
+<section class="bg-primary p-12 lg:p-20 rounded-lg relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent)]"></div>
+<div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-10">
+<div class="max-w-xl">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-on-primary text-3xl" data-icon="verified_user">verified_user</span>
+<span class="text-on-primary/80 font-bold uppercase tracking-[0.2em] text-[10px]">Compliance Verified</span>
+</div>
+<h2 class="font-headline text-3xl md:text-4xl font-extrabold text-on-primary tracking-tighter mb-4">Architecture fully validated for enterprise deployment.</h2>
+<p class="text-on-primary/70 font-body leading-relaxed">SOC2 Type II and HIPAA compliant infrastructure by default, ensuring your backend is ready for the most rigorous security audits.</p>
+</div>
+<div>
+<button class="bg-on-primary text-primary px-8 py-4 font-headline font-bold uppercase tracking-widest text-sm hover:opacity-90 transition-all active:scale-95 shadow-xl">
+                        VIEW AUDIT LOGS
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-12 h-20 bg-[#131313]/80 backdrop-blur-2xl border-t border-[#484848]/15">
+<a class="flex flex-col items-center justify-center text-[#00e1ab] border-t-2 border-[#00e1ab] pt-2" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="layers">layers</span>
+<span class="font-['Inter'] text-[10px] tracking-[0.1rem] uppercase font-semibold">ARCHITECTURE</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#767575] pt-2" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="lock">lock</span>
+<span class="font-['Inter'] text-[10px] tracking-[0.1rem] uppercase font-semibold">ENCRYPTION</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#767575] pt-2" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="terminal">terminal</span>
+<span class="font-['Inter'] text-[10px] tracking-[0.1rem] uppercase font-semibold">PROTOCOL</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#767575] pt-2" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="verified_user">verified_user</span>
+<span class="font-['Inter'] text-[10px] tracking-[0.1rem] uppercase font-semibold">VALIDATION</span>
+</a>
+</nav>
+<!-- Background Blueprint Pattern (Decorative) -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] z-[-1]" style="background-image: radial-gradient(#484848 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+
+
+
+
+<!-- DOM_CLEANUP_START -->
+<script>
+    const prevSlide = '2_Database_Architecture.html';
+    const nextSlide = '4_Frontend_Ecosystem.html';
+
+    // 1. Keyboard & Presenter Remote Navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') {
+            if (nextSlide) window.location.href = nextSlide;
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            if (prevSlide) window.location.href = prevSlide;
+        }
+    });
+
+    // 2. Click Navigation (Clicking right 50% = Next, left 50% = Prev)
+    // We attach this to body so it doesn't interfere but guarantees organic slides progression.
+    document.body.addEventListener('click', (e) => {
+        // Ignore clicks if user is highlighting text
+        if (window.getSelection().toString().length > 0) return;
+        
+        if (e.clientX > window.innerWidth / 2) {
+             if (nextSlide) window.location.href = nextSlide;
+        } else {
+             if (prevSlide) window.location.href = prevSlide;
+        }
+    });
+
+    // 3. Purge Useless Buttons & Empty Links
+    document.querySelectorAll('button, div[role="button"], a').forEach(el => {
+        const tag = el.tagName.toLowerCase();
+        if (tag === 'button' || tag === 'div') {
+            el.remove(); 
+        } else if (tag === 'a') {
+            if (!el.href || el.href.endsWith('#') || el.href === window.location.href) {
+                el.remove();
+            }
+        }
+    });
+
+    // 4. Purge Unused/Placeholder Generic Cards & Text
+    // This finds nodes containing "Lorem ipsum" or generic UI placeholders, and removes them or their wrapper.
+    const sweepPlaceholders = () => {
+        const textElements = document.querySelectorAll('p, span, h1, h2, h3, h4, h5, h6, div');
+        textElements.forEach(el => {
+            // Only process leafs
+            if (el.children.length === 0 && el.innerText) {
+                const text = el.innerText.toLowerCase().trim();
+                if (
+                    text.includes('lorem ipsum') || 
+                    text.includes('enter your details') || 
+                    text.includes('description goes here') ||
+                    text === 'button'
+                ) {
+                    // It's generic! We hide it.
+                    el.style.display = 'none';
+                    // If it belongs to a generic card, let's try to clear the card's inner HTML to preserve layout block but remove content
+                    const parentCard = el.closest('div[style*="border"], div[class*="card"]');
+                    if(parentCard && parentCard !== document.body) {
+                        parentCard.innerHTML = '';
+                        parentCard.style.opacity = '0.05'; // leave a shadow of it for structural integrity
+                    }
+                }
+            }
+        });
+    }
+    
+    // Execute after a slight delay to ensure browser paints structure completely
+    setTimeout(sweepPlaceholders, 50);
+
+</script>
+<!-- DOM_CLEANUP_END -->
+</body></html>
