@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { cn, BLOOD_GROUP_COLORS, formatDate, isDonorAvailable } from '@/lib/utils'
+import { cn, BLOOD_GROUPS, BLOOD_GROUP_COLORS, formatDate, isDonorAvailable } from '@/lib/utils'
 import { Search, CheckCircle, XCircle, Trash2, Edit2, Download, CheckSquare, Square } from 'lucide-react'
 import toast from 'react-hot-toast'
 import type { Donor } from '@/types'
@@ -36,6 +36,7 @@ export default function AdminDonorsPage() {
   const [donors, setDonors] = useState<Donor[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
+  const [bloodFilter, setBloodFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [editingDonor, setEditingDonor] = useState<Donor | null>(null)
@@ -263,11 +264,13 @@ export default function AdminDonorsPage() {
   useEffect(() => { fetchDonors() }, [fetchDonors])
   useEffect(() => { fetchPendingDonations() }, [fetchPendingDonations])
 
-  const filtered = donors.filter(d =>
-    d.name.toLowerCase().includes(search.toLowerCase()) ||
-    d.display_id.toLowerCase().includes(search.toLowerCase()) ||
-    d.blood_type.includes(search.toUpperCase())
-  )
+  const filtered = donors.filter(d => {
+    const matchesSearch = d.name.toLowerCase().includes(search.toLowerCase()) ||
+      d.display_id.toLowerCase().includes(search.toLowerCase()) ||
+      d.blood_type.includes(search.toUpperCase())
+    const matchesBlood = bloodFilter === 'all' || d.blood_type === bloodFilter
+    return matchesSearch && matchesBlood
+  })
 
   const { items: visibleDonors, hasMore, sentinelRef } = useInfiniteScroll(filtered, { pageSize: 20 })
 
@@ -573,23 +576,43 @@ export default function AdminDonorsPage() {
 
       {activeTab === 'donors' && (<>
       {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-3">
-        <div className="flex-1 relative">
-          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-muted)' }} />
-          <input value={search} onChange={e => setSearch(e.target.value)}
-            placeholder="Search name, ID, blood type..."
-            className="clay-input w-full pl-10 pr-4 py-2.5 text-sm" />
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex-1 relative">
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-muted)' }} />
+            <input value={search} onChange={e => setSearch(e.target.value)}
+              placeholder="Search name, ID, blood type..."
+              className="clay-input w-full pl-10 pr-4 py-2.5 text-sm" />
+          </div>
+          <div className="flex gap-1.5 flex-wrap">
+            {(['all', 'pending', 'active', 'suspended'] as StatusFilter[]).map(s => (
+              <button key={s} onClick={() => setStatusFilter(s)}
+                className="px-3 py-2.5 rounded-[16px] text-xs font-medium capitalize transition-all border"
+                style={{
+                  background: statusFilter === s ? 'rgba(230,57,70,0.15)' : 'var(--card)',
+                  color: statusFilter === s ? 'var(--red-light)' : 'var(--text-muted)',
+                  borderColor: statusFilter === s ? 'rgba(230,57,70,0.3)' : 'var(--border)',
+                }}>
+                {s} {s === 'pending' && pendingFiltered.length > 0 && `(${pendingFiltered.length})`}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="flex gap-1.5 flex-wrap">
-          {(['all', 'pending', 'active', 'suspended'] as StatusFilter[]).map(s => (
-            <button key={s} onClick={() => setStatusFilter(s)}
-              className="px-3 py-2.5 rounded-[16px] text-xs font-medium capitalize transition-all border"
-              style={{
-                background: statusFilter === s ? 'rgba(230,57,70,0.15)' : 'var(--card)',
-                color: statusFilter === s ? 'var(--red-light)' : 'var(--text-muted)',
-                borderColor: statusFilter === s ? 'rgba(230,57,70,0.3)' : 'var(--border)',
-              }}>
-              {s} {s === 'pending' && pendingFiltered.length > 0 && `(${pendingFiltered.length})`}
+
+        {/* Blood Group Filters */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar">
+          <button onClick={() => setBloodFilter('all')}
+            className={cn('blood-badge text-xs font-display flex-shrink-0 transition-all duration-150', 
+              bloodFilter === 'all' ? 'bg-red/10 text-red border-red/30 scale-105' : 'bg-card text-text-muted border-border'
+            )}>
+            ALL BLOOD
+          </button>
+          {BLOOD_GROUPS.map(bg => (
+            <button key={bg} onClick={() => setBloodFilter(bg)}
+              className={cn('blood-badge text-xs font-display flex-shrink-0 transition-all duration-150',
+                bloodFilter === bg ? `${BLOOD_GROUP_COLORS[bg as keyof typeof BLOOD_GROUP_COLORS]} scale-105` : 'bg-card text-text-muted border-border'
+              )}>
+              {bg}
             </button>
           ))}
         </div>

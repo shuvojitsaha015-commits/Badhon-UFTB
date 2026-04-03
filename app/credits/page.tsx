@@ -6,7 +6,7 @@ import Footer from '@/components/layout/Footer'
 import { createClient } from '@/lib/supabase/client'
 import { useApp } from '@/lib/context'
 import { t, tr } from '@/lib/i18n'
-import { Heart, Trophy, ExternalLink, BookOpen, Calendar, X, ChevronRight } from 'lucide-react'
+import { Heart, Trophy, ExternalLink, BookOpen, Calendar, X, ChevronRight, Pin } from 'lucide-react'
 import { BLOOD_GROUP_COLORS, cn } from '@/lib/utils'
 import type { CreditMember } from '@/types'
 import Link from 'next/link'
@@ -71,6 +71,7 @@ interface TopDonor {
 interface Article {
   id: string; title: string; content: string
   published: boolean; published_at: string | null
+  is_featured?: boolean
   images: string[]; videos: string[]
   created_at: string
 }
@@ -176,6 +177,7 @@ export default function CreditsPage() {
           .from('articles')
           .select('*')
           .eq('published', true)
+          .order('is_featured', { ascending: false })
           .order('published_at', { ascending: false }),
       ])
       setMembers((creditData || []) as CreditMember[])
@@ -327,7 +329,7 @@ export default function CreditsPage() {
               {/* Hero + grid layout */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {articles.map((a, i) => {
-                  const isHero = i === 0
+                  const isHero = a.is_featured || i === 0
                   const thumb = a.images?.[0]
                   const date = a.published_at ? new Date(a.published_at).toLocaleDateString(lang === 'en' ? 'en-US' : 'bn-BD', { year: 'numeric', month: 'short', day: 'numeric' }) : ''
                   const excerpt = a.content.length > 120 ? a.content.slice(0, 120) + '…' : a.content

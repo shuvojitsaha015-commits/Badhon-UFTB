@@ -7,7 +7,6 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
           darkMode: "class",
@@ -148,58 +147,100 @@
 <div class="flex flex-wrap gap-4 mb-8">
 <div class="bg-surface-container-highest px-4 py-3 rounded border-b border-primary/50 flex flex-col gap-1 min-w-[160px]">
 <span class="text-[10px] text-primary uppercase font-bold tracking-widest">Model</span>
-<span class="font-headline font-bold">Users</span>
+<span class="font-headline font-bold text-lg">Profile</span>
+<span class="text-[10px] text-on-surface-variant">Role-based access control</span>
 </div>
-<div class="flex items-center text-outline/40">
-<span class="material-symbols-outlined" data-icon="link">link</span>
+<div class="bg-surface-container-highest px-4 py-3 rounded border-b border-primary/30 flex flex-col gap-1 min-w-[160px]">
+<span class="text-[10px] text-primary uppercase font-bold tracking-widest">Entity</span>
+<span class="font-headline font-bold text-lg">Admin</span>
+<span class="text-[10px] text-on-surface-variant">Weak entity — id attribute</span>
 </div>
-<div class="bg-surface-container-highest px-4 py-3 rounded border-b border-outline-variant flex flex-col gap-1 min-w-[160px]">
-<span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Model</span>
-<span class="font-headline font-bold text-on-surface-variant">Roles</span>
+<div class="bg-surface-container-highest px-4 py-3 rounded border-b border-[#ee7d77]/40 flex flex-col gap-1 min-w-[160px]">
+<span class="text-[10px] text-[#ee7d77] uppercase font-bold tracking-widest">Entity</span>
+<span class="font-headline font-bold text-lg">Donor</span>
+<span class="text-[10px] text-on-surface-variant">Weak entity — id attribute</span>
+</div>
+<div class="bg-surface-container-highest px-4 py-3 rounded border-b border-outline/30 flex flex-col gap-1 min-w-[160px]">
+<span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Entity</span>
+<span class="font-headline font-bold text-lg">Public Guests</span>
+<span class="text-[10px] text-on-surface-variant">Open access tier</span>
 </div>
 </div>
-<ul class="space-y-3 text-sm text-on-surface-variant max-w-md">
-<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> One-to-Many: User permissions via granular RBAC</li>
-<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> JWT-integrated session persistence layers</li>
-<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> Metadata-driven user preference clustering</li>
-</ul>
+<div class="mt-8 pt-6 border-t border-outline-variant/10">
+<code class="text-[10px] text-primary/70">SELECT * FROM profiles WHERE role IN ('admin', 'donor', 'guest');</code>
 </div>
-<!-- Settings (System Config) -->
-<div class="md:col-span-4 bg-surface-container-high p-8 rounded-lg flex flex-col justify-between">
-<div>
-<span class="material-symbols-outlined text-primary mb-4" data-icon="settings">settings</span>
+</div>
+<!-- Global Settings -->
+<div class="md:col-span-4 bg-surface-container p-8 rounded-lg">
+<span class="material-symbols-outlined text-primary/30 text-4xl mb-4 block" data-icon="settings">settings</span>
 <h3 class="font-headline font-bold text-xl mb-2">Global Settings</h3>
 <p class="text-sm text-on-surface-variant leading-relaxed">System-wide parameters stored as JSONB for dynamic extensibility without migrations.</p>
-</div>
 <div class="mt-8 pt-6 border-t border-outline-variant/10">
 <code class="text-[10px] text-primary/70">SELECT * FROM settings WHERE scope = 'org_01';</code>
 </div>
 </div>
-<!-- Posts & Content (Transactional) -->
+
+<!-- Relationships Panel (replacing Content Ecosystem) -->
 <div class="md:col-span-4 bg-surface-container-high p-8 rounded-lg border border-primary/5">
-<h3 class="font-headline font-bold text-xl mb-4">Content Ecosystem</h3>
-<div class="space-y-4">
-<div class="p-3 bg-surface-container-lowest rounded flex justify-between items-center">
-<span class="text-sm font-headline">Posts</span>
-<span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded">Many-to-Many</span>
+<h3 class="font-headline font-bold text-xl mb-4">Relationships</h3>
+<div class="space-y-2">
+  <div class="p-2.5 bg-surface-container-lowest rounded flex justify-between items-center gap-2">
+    <span class="text-xs font-headline font-bold text-on-surface-variant">CREATES_REQUEST</span>
+    <span class="text-[10px] bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded whitespace-nowrap">One-to-Many</span>
+  </div>
+  <div class="p-2.5 bg-surface-container-lowest rounded flex justify-between items-center gap-2">
+    <span class="text-xs font-headline font-bold text-on-surface-variant">PUBLISHES_ARTICLE</span>
+    <span class="text-[10px] bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded whitespace-nowrap">One-to-Many</span>
+  </div>
+  <div class="p-2.5 bg-surface-container-lowest rounded flex justify-between items-center gap-2">
+    <span class="text-xs font-headline font-bold text-on-surface-variant">MANAGES_DONOR</span>
+    <span class="text-[10px] bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded whitespace-nowrap">One-to-Many</span>
+  </div>
+  <div class="p-2.5 bg-surface-container-lowest rounded flex justify-between items-center gap-2">
+    <span class="text-xs font-headline font-bold text-on-surface-variant">REVIEWS_PENDING_DONATION</span>
+    <span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded whitespace-nowrap">One-to-Many</span>
+  </div>
+  <div class="p-2.5 bg-surface-container-lowest rounded flex justify-between items-center gap-2">
+    <span class="text-xs font-headline font-bold text-on-surface-variant">REVIEWS_PROFILE_EDIT</span>
+    <span class="text-[10px] bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded whitespace-nowrap">One-to-Many</span>
+  </div>
+  <div class="p-2.5 bg-surface-container-lowest rounded flex justify-between items-center gap-2">
+    <span class="text-xs font-headline font-bold text-on-surface-variant">MANAGES_PATIENT</span>
+    <span class="text-[10px] bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded whitespace-nowrap">One-to-Many</span>
+  </div>
+  <div class="p-2.5 bg-surface-container-lowest rounded flex justify-between items-center gap-2">
+    <span class="text-xs font-headline font-bold text-on-surface-variant">MANAGES_REQUEST</span>
+    <span class="text-[10px] bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded whitespace-nowrap">One-to-Many</span>
+  </div>
+  <div class="p-2.5 bg-surface-container-lowest rounded flex justify-between items-center gap-2">
+    <span class="text-xs font-headline font-bold text-on-surface-variant">HAS_DONATION_HISTORY</span>
+    <span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded whitespace-nowrap">One-to-Many</span>
+  </div>
+  <div class="p-2.5 bg-surface-container-lowest rounded flex justify-between items-center gap-2">
+    <span class="text-xs font-headline font-bold text-on-surface-variant">RESPONDS_TO</span>
+    <span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded whitespace-nowrap">One-to-Many</span>
+  </div>
+  <div class="p-2.5 bg-surface-container-lowest rounded flex justify-between items-center gap-2">
+    <span class="text-xs font-headline font-bold text-on-surface-variant">SUBMITS_PENDING_DONATION</span>
+    <span class="text-[10px] bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded whitespace-nowrap">One-to-Many</span>
+  </div>
+  <div class="p-2.5 bg-surface-container-lowest rounded flex justify-between items-center gap-2">
+    <span class="text-xs font-headline font-bold text-on-surface-variant">SUBMITS_PROFILE_EDIT</span>
+    <span class="text-[10px] bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded whitespace-nowrap">One-to-Many</span>
+  </div>
 </div>
-<div class="p-3 bg-surface-container-lowest rounded flex justify-between items-center">
-<span class="text-sm font-headline">Broadcasts</span>
-<span class="text-[10px] bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded">One-to-Many</span>
+<p class="mt-4 text-xs text-on-surface-variant italic">Refined for PostgreSQL with GIN indexing on content vectors.</p>
 </div>
-</div>
-<p class="mt-6 text-xs text-on-surface-variant italic">Refined for PostgreSQL with GIN indexing on content vectors.</p>
-</div>
+
 <!-- Blueprint Visualization -->
 <div class="md:col-span-8 bg-surface-container-lowest p-1 rounded-lg overflow-hidden border border-outline-variant/20">
 <div class="w-full h-full min-h-[300px] relative bg-[#050505]">
-<img class="w-full h-full object-cover opacity-30 grayscale mix-blend-screen" data-alt="Technical blueprint of complex network infrastructure with glowing nodes and digital circuit connections on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH0zJGjYZPk5OjhAVbmpl_Rz2OROgnRn2W-pgTTBIzKn3VEssQW1b6XzVDJgXWsV4lP0O9pKnUPQ6OVQYf_hVZdr281T8Pu131Ldi43IBnPw-dpGVFXu5Q00lib8LJksrsftSqrmqXPBvCGv5Zd39yRM8h-U5q_6qalqD1ANrgdiAT6WeH5Q_Y00kiqZmAyr9pjfZNdBJnabDjxUEUgPULBBd3XQhJwKOLFHPKMmTQisDRu8ElglH6JR6t3coD4A2MLcotp4bzsdCJ"/>
-<div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-t from-background to-transparent">
-<span class="font-headline font-extrabold text-3xl tracking-tighter mb-2">SCHEMA SYNERGY</span>
-<span class="text-xs text-primary font-label tracking-[0.3em] uppercase">Entity Relationship Diagram V2</span>
+<img alt="Technical blueprint"
+class="w-full h-full opacity-100 object-contain"
+src="G:\VsWorkspace\badhon-uftb\presentSlid\Picture1.png"></div>
 </div>
-</div>
-</div>
+</section>
+
 </section>
 <!-- Technical Specs Section -->
 <section class="grid grid-cols-1 lg:grid-cols-3 gap-12 border-t border-outline-variant/10 pt-20">
@@ -241,16 +282,10 @@
 <p class="font-headline text-[10px] tracking-[0.5em] text-outline/40 uppercase">Proprietary Architectural Framework • DB_ARCH_V2 • MMXXIV</p>
 </footer>
 
-
-
-
-
-<!-- DOM_CLEANUP_START -->
 <script>
     const prevSlide = '1_Introduction.html';
     const nextSlide = '3_Backend_Security.html';
 
-    // 1. Keyboard & Presenter Remote Navigation
     document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') {
             if (nextSlide) window.location.href = nextSlide;
@@ -259,61 +294,13 @@
         }
     });
 
-    // 2. Click Navigation (Clicking right 50% = Next, left 50% = Prev)
-    // We attach this to body so it doesn't interfere but guarantees organic slides progression.
     document.body.addEventListener('click', (e) => {
-        // Ignore clicks if user is highlighting text
         if (window.getSelection().toString().length > 0) return;
-        
         if (e.clientX > window.innerWidth / 2) {
              if (nextSlide) window.location.href = nextSlide;
         } else {
              if (prevSlide) window.location.href = prevSlide;
         }
     });
-
-    // 3. Purge Useless Buttons & Empty Links
-    document.querySelectorAll('button, div[role="button"], a').forEach(el => {
-        const tag = el.tagName.toLowerCase();
-        if (tag === 'button' || tag === 'div') {
-            el.remove(); 
-        } else if (tag === 'a') {
-            if (!el.href || el.href.endsWith('#') || el.href === window.location.href) {
-                el.remove();
-            }
-        }
-    });
-
-    // 4. Purge Unused/Placeholder Generic Cards & Text
-    // This finds nodes containing "Lorem ipsum" or generic UI placeholders, and removes them or their wrapper.
-    const sweepPlaceholders = () => {
-        const textElements = document.querySelectorAll('p, span, h1, h2, h3, h4, h5, h6, div');
-        textElements.forEach(el => {
-            // Only process leafs
-            if (el.children.length === 0 && el.innerText) {
-                const text = el.innerText.toLowerCase().trim();
-                if (
-                    text.includes('lorem ipsum') || 
-                    text.includes('enter your details') || 
-                    text.includes('description goes here') ||
-                    text === 'button'
-                ) {
-                    // It's generic! We hide it.
-                    el.style.display = 'none';
-                    // If it belongs to a generic card, let's try to clear the card's inner HTML to preserve layout block but remove content
-                    const parentCard = el.closest('div[style*="border"], div[class*="card"]');
-                    if(parentCard && parentCard !== document.body) {
-                        parentCard.innerHTML = '';
-                        parentCard.style.opacity = '0.05'; // leave a shadow of it for structural integrity
-                    }
-                }
-            }
-        });
-    }
-    
-    // Execute after a slight delay to ensure browser paints structure completely
-    setTimeout(sweepPlaceholders, 50);
-
 </script>
-<!-- DOM_CLEANUP_END -->
 </body></html>

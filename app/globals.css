@@ -1214,6 +1214,9 @@ body, p, span, li, td, th, label, input, textarea, button, a {
   flex-direction: column;
   gap: 2px;
   z-index: 1;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease 0.15s, transform 0.35s ease 0.15s;
 }
 
 .donor-card-name {
@@ -1327,54 +1330,59 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 
 /* ═══════════════════════════════════════════════════════════
    WAVECARDS (REQUEST PAGE)
+   Horizontal wave effect — adapted from TestCardwave reference
    ═══════════════════════════════════════════════════════════ */
 .req-wave-container {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  transform: translateZ(0); 
+  transform: translateZ(0);
 }
 
 .req-wave {
   position: absolute;
-  width: 400px;
-  height: 400px;
-  left: 50%;
-  margin-left: -200px; /* Center horizontally exactly */
-  top: 15px; /* Push center down to expose the rotating top edge inside the card */
+  width: 540px;
+  height: 700px;
+  opacity: 0.6;
+  left: 0;
+  top: 0;
+  margin-left: -50%;
+  margin-top: -70%;
   border-radius: 40%;
-  animation: req-wave-spin 15s infinite linear;
+  animation: req-wave-spin 55s infinite linear;
   pointer-events: none;
   z-index: 0;
-  transform-origin: center center;
+}
+
+.req-wave:nth-child(2),
+.req-wave:nth-child(3) {
+  top: 210px;
 }
 
 .req-wave:nth-child(2) {
-  top: 25px;
-  animation-duration: 22s;
+  animation-duration: 50s;
   border-radius: 43%;
 }
 
 .req-wave:nth-child(3) {
-  top: 35px;
-  animation-duration: 28s;
+  animation-duration: 45s;
   border-radius: 38%;
 }
 
 @keyframes req-wave-spin {
-  0% { transform: rotate(0deg); }
+  0%   { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
 
-/* Subtle organic gradient to enhance the fluid edge effect */
+/* Gradient colors for wave status types */
 .wave-critical {
-  background: linear-gradient(74deg, rgba(230,57,70,0.5), rgba(230,57,70,0.1));
+  background: linear-gradient(744deg, rgba(230,57,70,0.8), rgba(239,68,68,0.4) 60%, transparent);
 }
 .wave-active {
-  background: linear-gradient(74deg, rgba(234,179,8,0.5), rgba(234,179,8,0.1));
+  background: linear-gradient(744deg, rgba(234,179,8,0.8), rgba(250,204,21,0.4) 60%, transparent);
 }
 .wave-managed {
-  background: linear-gradient(74deg, rgba(34,197,94,0.5), rgba(34,197,94,0.1));
+  background: linear-gradient(744deg, rgba(34,197,94,0.8), rgba(74,222,128,0.4) 60%, transparent);
 }
 
 /* Harmonic Variation Offsets (Staggered to prevent grouped synchronicity) */
@@ -1389,13 +1397,6 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 .wave-managed:nth-child(1) { animation-delay: -10s; }
 .wave-managed:nth-child(2) { animation-delay: -17s; }
 .wave-managed:nth-child(3) { animation-delay: -21s; }
-
-/* (Donor card duplicate rules removed — consolidated into main block above) */
-
-@keyframes req-wave-spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
 /* ── Hover states ── */
 
 .donor-card:hover {
@@ -1407,6 +1408,12 @@ body, p, span, li, td, th, label, input, textarea, button, a {
   border-radius: 60px 21px 21px 21px;
   transition: top 0.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.2s,
               border-radius 0.5s cubic-bezier(0.645, 0.045, 0.355, 1) 0.2s;
+}
+
+/* Phase 25: Show donor details only on hover */
+.donor-card:hover .donor-card-content {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Smooth shrink: explicit properties instead of 'all' */
@@ -1438,65 +1445,5 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 .donor-card:hover .donor-card-pic:hover img {
   transform: scale(2.5);
   object-position: center 25%;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   WAVECARDS (REQUEST PAGE)
-   ═══════════════════════════════════════════════════════════ */
-.req-wave-container {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate; /* Create stacking context */
-  transform: translateZ(0); /* Force hardware accel */
-}
-
-.req-wave {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  opacity: 0.6;
-  left: 50%;
-  top: 50%;
-  /* Removed base transforms/margins: Centering is handled dynamically in keyframes */
-  border-radius: 40%;
-  animation: req-wave-spin 15s infinite linear;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Ensure waves cover larger cards on desktop without stretching */
-@media (min-width: 768px) {
-  .req-wave {
-    width: 400px;
-    height: 400px;
-  }
-}
-
-.req-wave:nth-child(2) {
-  animation-duration: 22s;
-  opacity: 0.45;
-  border-radius: 43%;
-}
-
-.req-wave:nth-child(3) {
-  animation-duration: 28s;
-  opacity: 0.3;
-  border-radius: 38%;
-}
-
-@keyframes req-wave-spin {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-/* Fixed RGBA to ensure it looks identical in Light and Dark Mode */
-.wave-critical {
-  background: linear-gradient(744deg, rgba(230,57,70,0.8), rgba(239,68,68,0.4) 60%, transparent);
-}
-.wave-active {
-  background: linear-gradient(744deg, rgba(234,179,8,0.8), rgba(250,204,21,0.4) 60%, transparent);
-}
-.wave-managed {
-  background: linear-gradient(744deg, rgba(34,197,94,0.8), rgba(74,222,128,0.4) 60%, transparent);
 }
 

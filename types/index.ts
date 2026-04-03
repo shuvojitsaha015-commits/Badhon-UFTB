@@ -84,6 +84,7 @@ export interface Article {
   content: string
   published: boolean
   published_at?: string
+  is_featured?: boolean
   images?: string[]
   videos?: string[]
   created_at: string

@@ -102,7 +102,8 @@ export default function DonorCard({ donor, showAvailabilityBadge = false, lang =
 
           {/* Action bar — primary contact + email + share */}
           <div className="donor-card-actions">
-            <span className="donor-card-phone">
+            <span className="donor-card-phone group/phone" title="Click to copy"
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigator.clipboard.writeText(donor.contact_1); toast.success('Copied!') }}>
               <Phone size={11} /> {donor.contact_1}
             </span>
             <div className="donor-card-share">

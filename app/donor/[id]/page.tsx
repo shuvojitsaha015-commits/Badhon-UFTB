@@ -15,7 +15,7 @@ import { cn, BLOOD_GROUP_COLORS, isDonorAvailable, getDaysUntilEligible, formatD
 import {
   Share2, Phone, Mail, Calendar, Droplets, ArrowLeft, CheckCircle,
   Clock, ToggleLeft, ToggleRight, Plus, Trash2, MapPin, Eye, Star, BellRing,
-  Edit2, Upload, X
+  Edit2, Upload, X, Copy
 } from 'lucide-react'
 import type { Donor } from '@/types'
 import toast from 'react-hot-toast'
@@ -603,6 +603,12 @@ export default function DonorProfilePage() {
                         <div className="flex items-center gap-2 flex-1 flex-wrap">
                           <a href={`tel:${c.value}`} className="font-mono text-sm hover:underline"
                             style={{ color: 'var(--text-secondary)' }}>{c.value}</a>
+                          <button onClick={() => { navigator.clipboard.writeText(c.value!); toast.success('Copied!') }}
+                            className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full transition-colors"
+                            style={{ background: 'rgba(230,57,70,0.1)', color: 'var(--red)', border: '1px solid rgba(230,57,70,0.2)' }}
+                            title="Copy number">
+                            <Copy size={10} /> Copy
+                          </button>
                           <button onClick={() => handleWhatsApp(c.value!)}
                             className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full"
                             style={{ background: 'rgba(34,197,94,0.1)', color: '#4ade80', border: '1px solid rgba(34,197,94,0.2)' }}>

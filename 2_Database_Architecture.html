@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DB Architecture &amp; Relational Design</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "tertiary-fixed-dim": "#e0e6e9",
+                "tertiary-dim": "#e2e9ec",
+                "tertiary": "#f4fafd",
+                "surface": "#0e0e0e",
+                "on-tertiary-fixed": "#444b4d",
+                "on-surface": "#e7e5e4",
+                "outline": "#767575",
+                "surface-container-highest": "#262626",
+                "inverse-primary": "#006c51",
+                "surface-tint": "#00e1ab",
+                "on-primary": "#004a36",
+                "surface-container-low": "#131313",
+                "primary-container": "#00513c",
+                "on-background": "#e7e5e4",
+                "on-primary-container": "#00ecb3",
+                "primary-fixed-dim": "#00f0b7",
+                "on-secondary-fixed-variant": "#5c5b5b",
+                "surface-dim": "#0e0e0e",
+                "on-secondary-container": "#c1bfbe",
+                "secondary-fixed-dim": "#d6d4d3",
+                "secondary-fixed": "#e5e2e1",
+                "surface-bright": "#2c2c2c",
+                "on-tertiary-container": "#51585a",
+                "on-primary-fixed": "#004935",
+                "secondary": "#9f9d9d",
+                "inverse-on-surface": "#565554",
+                "surface-container-high": "#202020",
+                "on-surface-variant": "#acabaa",
+                "on-secondary": "#202020",
+                "primary": "#00e1ab",
+                "error-dim": "#bb5551",
+                "on-error-container": "#ff9993",
+                "error-container": "#7f2927",
+                "secondary-dim": "#9f9d9d",
+                "on-error": "#490106",
+                "background": "#0e0e0e",
+                "primary-dim": "#00d19f",
+                "error": "#ee7d77",
+                "surface-container": "#1a1919",
+                "secondary-container": "#3c3b3b",
+                "on-tertiary": "#596062",
+                "on-secondary-fixed": "#403f3f",
+                "on-primary-fixed-variant": "#00694e",
+                "tertiary-container": "#e5ecee",
+                "inverse-surface": "#fcf8f8",
+                "tertiary-fixed": "#eef5f7",
+                "surface-variant": "#262626",
+                "surface-container-lowest": "#000000",
+                "on-tertiary-fixed-variant": "#606769",
+                "primary-fixed": "#36ffc4",
+                "outline-variant": "#484848"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-grid-subtle {
+            background-image: linear-gradient(to right, #48484810 1px, transparent 1px),
+                              linear-gradient(to bottom, #48484810 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 225, 171, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary min-h-screen overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-[#0e0e0e]/60 backdrop-blur-xl border-none">
+<div class="flex justify-between items-center px-8 py-6 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#00e1ab]" data-icon="layers">layers</span>
+<span class="font-headline tracking-tighter uppercase font-bold text-xl text-[#e7e5e4]">DB_ARCH_V2.04</span>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-headline tracking-tighter uppercase font-bold text-[#00e1ab] transition-colors duration-300" href="#">Schema</a>
+<a class="font-headline tracking-tighter uppercase font-bold text-[#767575] hover:text-[#00e1ab] transition-colors duration-300" href="#">Relational</a>
+<a class="font-headline tracking-tighter uppercase font-bold text-[#767575] hover:text-[#00e1ab] transition-colors duration-300" href="#">Scalability</a>
+<span class="text-[#00e1ab] font-headline tracking-tighter uppercase font-bold px-3 py-1 bg-primary-container/20 rounded-sm">v2.04.12</span>
+</div>
+</div>
+</header>
+<main class="relative pt-32 pb-48 px-8 md:px-16 lg:px-24 max-w-[1440px] mx-auto min-h-screen">
+<!-- Background Architectural Elements -->
+<div class="absolute inset-0 z-0 opacity-20 pointer-events-none bg-grid-subtle"></div>
+<div class="absolute top-1/4 right-0 w-[600px] h-[600px] bg-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
+<!-- Hero Section -->
+<section class="relative z-10 mb-24 lg:mb-40 flex flex-col lg:flex-row justify-between items-start gap-12">
+<div class="max-w-3xl">
+<div class="inline-block py-1 px-3 mb-6 bg-surface-container-high border-l-2 border-primary">
+<span class="text-primary font-headline font-bold text-xs tracking-widest uppercase">CORE INFRASTRUCTURE</span>
+</div>
+<h1 class="font-headline text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter leading-[0.9] mb-8">
+                    Database Architecture <br/>
+<span class="text-outline/30">&amp;</span> Relational Design.
+                </h1>
+<p class="text-on-surface-variant text-lg md:text-xl max-w-xl leading-relaxed">
+                    A multi-tenant technical framework for industry-level Next.js environments. Engineered for transactional integrity and high-performance querying across fragmented nodes.
+                </p>
+</div>
+<div class="hidden lg:block w-[400px] h-[400px] relative">
+<div class="absolute inset-0 border border-outline/10 rounded-full animate-pulse"></div>
+<div class="absolute inset-10 border border-primary/20 rounded-full"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-8xl opacity-40" data-icon="database" style="font-variation-settings: 'FILL' 1;">database</span>
+</div>
+</div>
+</section>
+<!-- Bento Schema Display -->
+<section class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 mb-32">
+<!-- Users & Roles (Primary Entity) -->
+<div class="md:col-span-8 bg-surface-container-low p-8 rounded-lg relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-primary/20 text-6xl group-hover:text-primary/40 transition-colors" data-icon="group">group</span>
+</div>
+<h3 class="font-headline font-bold text-2xl mb-6 tracking-tight">Identity Management</h3>
+<div class="flex flex-wrap gap-4 mb-8">
+<div class="bg-surface-container-highest px-4 py-3 rounded border-b border-primary/50 flex flex-col gap-1 min-w-[160px]">
+<span class="text-[10px] text-primary uppercase font-bold tracking-widest">Model</span>
+<span class="font-headline font-bold">Users</span>
+</div>
+<div class="flex items-center text-outline/40">
+<span class="material-symbols-outlined" data-icon="link">link</span>
+</div>
+<div class="bg-surface-container-highest px-4 py-3 rounded border-b border-outline-variant flex flex-col gap-1 min-w-[160px]">
+<span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Model</span>
+<span class="font-headline font-bold text-on-surface-variant">Roles</span>
+</div>
+</div>
+<ul class="space-y-3 text-sm text-on-surface-variant max-w-md">
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> One-to-Many: User permissions via granular RBAC</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> JWT-integrated session persistence layers</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-primary rounded-full"></span> Metadata-driven user preference clustering</li>
+</ul>
+</div>
+<!-- Settings (System Config) -->
+<div class="md:col-span-4 bg-surface-container-high p-8 rounded-lg flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary mb-4" data-icon="settings">settings</span>
+<h3 class="font-headline font-bold text-xl mb-2">Global Settings</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">System-wide parameters stored as JSONB for dynamic extensibility without migrations.</p>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/10">
+<code class="text-[10px] text-primary/70">SELECT * FROM settings WHERE scope = 'org_01';</code>
+</div>
+</div>
+<!-- Posts & Content (Transactional) -->
+<div class="md:col-span-4 bg-surface-container-high p-8 rounded-lg border border-primary/5">
+<h3 class="font-headline font-bold text-xl mb-4">Content Ecosystem</h3>
+<div class="space-y-4">
+<div class="p-3 bg-surface-container-lowest rounded flex justify-between items-center">
+<span class="text-sm font-headline">Posts</span>
+<span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded">Many-to-Many</span>
+</div>
+<div class="p-3 bg-surface-container-lowest rounded flex justify-between items-center">
+<span class="text-sm font-headline">Broadcasts</span>
+<span class="text-[10px] bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded">One-to-Many</span>
+</div>
+</div>
+<p class="mt-6 text-xs text-on-surface-variant italic">Refined for PostgreSQL with GIN indexing on content vectors.</p>
+</div>
+<!-- Blueprint Visualization -->
+<div class="md:col-span-8 bg-surface-container-lowest p-1 rounded-lg overflow-hidden border border-outline-variant/20">
+<div class="w-full h-full min-h-[300px] relative bg-[#050505]">
+<img class="w-full h-full object-cover opacity-30 grayscale mix-blend-screen" data-alt="Technical blueprint of complex network infrastructure with glowing nodes and digital circuit connections on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH0zJGjYZPk5OjhAVbmpl_Rz2OROgnRn2W-pgTTBIzKn3VEssQW1b6XzVDJgXWsV4lP0O9pKnUPQ6OVQYf_hVZdr281T8Pu131Ldi43IBnPw-dpGVFXu5Q00lib8LJksrsftSqrmqXPBvCGv5Zd39yRM8h-U5q_6qalqD1ANrgdiAT6WeH5Q_Y00kiqZmAyr9pjfZNdBJnabDjxUEUgPULBBd3XQhJwKOLFHPKMmTQisDRu8ElglH6JR6t3coD4A2MLcotp4bzsdCJ"/>
+<div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-t from-background to-transparent">
+<span class="font-headline font-extrabold text-3xl tracking-tighter mb-2">SCHEMA SYNERGY</span>
+<span class="text-xs text-primary font-label tracking-[0.3em] uppercase">Entity Relationship Diagram V2</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Specs Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-12 border-t border-outline-variant/10 pt-20">
+<div>
+<h4 class="font-headline font-bold uppercase tracking-widest text-xs text-outline mb-6">01 / RELATIONAL INTEGRITY</h4>
+<p class="text-on-surface-variant text-sm leading-loose">
+                    Foreign key constraints enforced at the database level with cascading deletes restricted to prevent orphaned nodes. Optimized for 99.99% data consistency in high-concurrency writes.
+                </p>
+</div>
+<div>
+<h4 class="font-headline font-bold uppercase tracking-widest text-xs text-outline mb-6">02 / NEXT.JS INTEGRATION</h4>
+<p class="text-on-surface-variant text-sm leading-loose">
+                    Prisma ORM implementation with strict TypeScript typing. Type-safe queries automatically generated from the schema, ensuring the frontend never drifts from the data source.
+                </p>
+</div>
+<div>
+<h4 class="font-headline font-bold uppercase tracking-widest text-xs text-outline mb-6">03 / PERFORMANCE VECTORS</h4>
+<p class="text-on-surface-variant text-sm leading-loose">
+                    Materialized views for complex broadcasts and aggregated post statistics. Redis-backed caching layer implemented for frequently accessed settings and user session data.
+                </p>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full px-6 py-3 w-max bg-[#131313]/80 backdrop-blur-2xl border border-[#484848]/15 shadow-2xl z-50">
+<div class="flex gap-12 items-center justify-center">
+<button class="material-symbols-outlined text-[#e7e5e4]/40 hover:text-[#e7e5e4] transition-all active:scale-90" data-icon="first_page">first_page</button>
+<button class="material-symbols-outlined text-[#e7e5e4]/40 hover:text-[#e7e5e4] transition-all active:scale-90" data-icon="chevron_left">chevron_left</button>
+<div class="flex flex-col items-center">
+<span class="text-[#00e1ab] font-headline text-[10px] font-bold tracking-[0.2rem]">04</span>
+<div class="w-1 h-1 bg-[#00e1ab] rounded-full mt-1"></div>
+</div>
+<button class="material-symbols-outlined text-[#00e1ab] scale-110 active:scale-90" data-icon="chevron_right">chevron_right</button>
+<button class="material-symbols-outlined text-[#e7e5e4]/40 hover:text-[#e7e5e4] transition-all active:scale-90" data-icon="last_page">last_page</button>
+</div>
+</nav>
+<!-- Footer Identity -->
+<footer class="p-12 text-center relative z-10 border-t border-outline-variant/5">
+<p class="font-headline text-[10px] tracking-[0.5em] text-outline/40 uppercase">Proprietary Architectural Framework • DB_ARCH_V2 • MMXXIV</p>
+</footer>
+
+
+
+
+
+<!-- DOM_CLEANUP_START -->
+<script>
+    const prevSlide = '1_Introduction.html';
+    const nextSlide = '3_Backend_Security.html';
+
+    // 1. Keyboard & Presenter Remote Navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') {
+            if (nextSlide) window.location.href = nextSlide;
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            if (prevSlide) window.location.href = prevSlide;
+        }
+    });
+
+    // 2. Click Navigation (Clicking right 50% = Next, left 50% = Prev)
+    // We attach this to body so it doesn't interfere but guarantees organic slides progression.
+    document.body.addEventListener('click', (e) => {
+        // Ignore clicks if user is highlighting text
+        if (window.getSelection().toString().length > 0) return;
+        
+        if (e.clientX > window.innerWidth / 2) {
+             if (nextSlide) window.location.href = nextSlide;
+        } else {
+             if (prevSlide) window.location.href = prevSlide;
+        }
+    });
+
+    // 3. Purge Useless Buttons & Empty Links
+    document.querySelectorAll('button, div[role="button"], a').forEach(el => {
+        const tag = el.tagName.toLowerCase();
+        if (tag === 'button' || tag === 'div') {
+            el.remove(); 
+        } else if (tag === 'a') {
+            if (!el.href || el.href.endsWith('#') || el.href === window.location.href) {
+                el.remove();
+            }
+        }
+    });
+
+    // 4. Purge Unused/Placeholder Generic Cards & Text
+    // This finds nodes containing "Lorem ipsum" or generic UI placeholders, and removes them or their wrapper.
+    const sweepPlaceholders = () => {
+        const textElements = document.querySelectorAll('p, span, h1, h2, h3, h4, h5, h6, div');
+        textElements.forEach(el => {
+            // Only process leafs
+            if (el.children.length === 0 && el.innerText) {
+                const text = el.innerText.toLowerCase().trim();
+                if (
+                    text.includes('lorem ipsum') || 
+                    text.includes('enter your details') || 
+                    text.includes('description goes here') ||
+                    text === 'button'
+                ) {
+                    // It's generic! We hide it.
+                    el.style.display = 'none';
+                    // If it belongs to a generic card, let's try to clear the card's inner HTML to preserve layout block but remove content
+                    const parentCard = el.closest('div[style*="border"], div[class*="card"]');
+                    if(parentCard && parentCard !== document.body) {
+                        parentCard.innerHTML = '';
+                        parentCard.style.opacity = '0.05'; // leave a shadow of it for structural integrity
+                    }
+                }
+            }
+        });
+    }
+    
+    // Execute after a slight delay to ensure browser paints structure completely
+    setTimeout(sweepPlaceholders, 50);
+
+</script>
+<!-- DOM_CLEANUP_END -->
+</body></html>

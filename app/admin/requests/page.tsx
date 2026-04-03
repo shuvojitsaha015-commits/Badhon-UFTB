@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { cn, BLOOD_GROUP_COLORS, formatDate } from '@/lib/utils'
-import { AlertCircle, CheckCircle, XCircle, MessageSquare, Droplets, Clock } from 'lucide-react'
+import { cn, BLOOD_GROUPS, BLOOD_GROUP_COLORS, formatDate } from '@/lib/utils'
+import { AlertCircle, CheckCircle, XCircle, MessageSquare, Droplets, Clock, Search } from 'lucide-react'
 import toast from 'react-hot-toast'
 import type { BloodRequest } from '@/types'
 import Loader from '@/components/shared/Loader'
@@ -36,6 +36,8 @@ export default function AdminRequestsPage() {
   const [donorSearch, setDonorSearch]         = useState('')
   const [donorResults, setDonorResults]       = useState<{id:string;name:string;display_id:string;blood_type:string}[]>([])
   const [consultingAdminName, setConsultingAdminName] = useState('')
+  const [search, setSearch]                   = useState('')
+  const [bloodFilter, setBloodFilter]         = useState('all')
 
   const fetchRequests = async () => {
     const { data } = await supabase
@@ -119,10 +121,19 @@ export default function AdminRequestsPage() {
     }
   }
 
-  const pending     = requests.filter(r => r.status === 'pending')
-  const needsReview = requests.filter(r => (r as any).status === 'blood_managed_pending')
-  const consulted   = requests.filter(r => r.status === 'consulted')
-  const others      = requests.filter(r => !['pending', 'consulted', 'blood_managed_pending'].includes((r as any).status))
+  const filteredRequests = requests.filter(r => {
+    const matchesSearch = (r.requester_name || '').toLowerCase().includes(search.toLowerCase()) ||
+                          (r.blood_group || '').includes(search.toUpperCase()) ||
+                          ((r as any).patient_name || '').toLowerCase().includes(search.toLowerCase()) ||
+                          ((r as any).hospital_name || '').toLowerCase().includes(search.toLowerCase())
+    const matchesBlood = bloodFilter === 'all' || r.blood_group === bloodFilter
+    return matchesSearch && matchesBlood
+  })
+
+  const pending     = filteredRequests.filter(r => r.status === 'pending')
+  const needsReview = filteredRequests.filter(r => (r as any).status === 'blood_managed_pending')
+  const consulted   = filteredRequests.filter(r => r.status === 'consulted')
+  const others      = filteredRequests.filter(r => !['pending', 'consulted', 'blood_managed_pending'].includes((r as any).status))
 
   const RequestCard = ({ req }: { req: BloodRequest }) => {
     const status = (req as any).status as string
@@ -254,6 +265,34 @@ export default function AdminRequestsPage() {
       <div>
         <h1 className="font-display text-3xl tracking-wide">BLOOD REQUESTS</h1>
         <p className="text-text-muted text-sm">{pending.length} pending · {requests.length} total</p>
+      </div>
+
+      {/* Search and Filters */}
+      <div className="flex flex-col gap-3">
+        <div className="relative">
+          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted" />
+          <input value={search} onChange={e => setSearch(e.target.value)}
+            placeholder="Search requester, patient, hospital, blood type..."
+            className="clay-input w-full pl-10 pr-4 py-2.5 text-sm" />
+        </div>
+
+        {/* Blood Group Filters */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar">
+          <button onClick={() => setBloodFilter('all')}
+            className={cn('blood-badge text-xs font-display flex-shrink-0 transition-all duration-150', 
+              bloodFilter === 'all' ? 'bg-red/10 text-red border-red/30 scale-105' : 'bg-card text-text-muted border-border'
+            )}>
+            ALL BLOOD
+          </button>
+          {BLOOD_GROUPS.map(bg => (
+            <button key={bg} onClick={() => setBloodFilter(bg)}
+              className={cn('blood-badge text-xs font-display flex-shrink-0 transition-all duration-150',
+                bloodFilter === bg ? `${BLOOD_GROUP_COLORS[bg as keyof typeof BLOOD_GROUP_COLORS]} scale-105` : 'bg-card text-text-muted border-border'
+              )}>
+              {bg}
+            </button>
+          ))}
+        </div>
       </div>
 
       {loading ? (

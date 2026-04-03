@@ -43,6 +43,7 @@ export default function AdminPatientsPage() {
   const [patients, setPatients]   = useState<PatientRow[]>([])
   const [loading, setLoading]     = useState(true)
   const [search, setSearch]       = useState('')
+  const [bloodFilter, setBloodFilter] = useState('all')
   const [showForm, setShowForm]   = useState(false)
   const [form, setForm] = useState({
     name: '', blood_group: '', contact_number: '', hospital_name: '', condition: '',
@@ -110,11 +111,13 @@ export default function AdminPatientsPage() {
 
   useEffect(() => { fetchPatients() }, [])
 
-  const filtered = patients.filter(p =>
-    p.name.toLowerCase().includes(search.toLowerCase()) ||
-    p.blood_group.includes(search.toUpperCase()) ||
-    p.hospital_name.toLowerCase().includes(search.toLowerCase())
-  )
+  const filtered = patients.filter(p => {
+    const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase()) ||
+                          p.blood_group.includes(search.toUpperCase()) ||
+                          p.hospital_name.toLowerCase().includes(search.toLowerCase())
+    const matchesBlood = bloodFilter === 'all' || p.blood_group === bloodFilter
+    return matchesSearch && matchesBlood
+  })
 
   const { items: visiblePatients, hasMore, sentinelRef } = useInfiniteScroll(filtered, { pageSize: 20 })
 
@@ -268,12 +271,32 @@ export default function AdminPatientsPage() {
         </div>
       )}
 
-      {/* Search */}
-      <div className="relative">
-        <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted" />
-        <input value={search} onChange={e => setSearch(e.target.value)}
-          placeholder="Search patients..."
-          className="clay-input w-full pl-10 pr-4 py-2.5 text-sm" />
+      {/* Search and Filters */}
+      <div className="flex flex-col gap-3">
+        <div className="relative">
+          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted" />
+          <input value={search} onChange={e => setSearch(e.target.value)}
+            placeholder="Search patients, hospitals, blood type..."
+            className="clay-input w-full pl-10 pr-4 py-2.5 text-sm" />
+        </div>
+
+        {/* Blood Group Filters */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar">
+          <button onClick={() => setBloodFilter('all')}
+            className={cn('blood-badge text-xs font-display flex-shrink-0 transition-all duration-150', 
+              bloodFilter === 'all' ? 'bg-red/10 text-red border-red/30 scale-105' : 'bg-card text-text-muted border-border'
+            )}>
+            ALL BLOOD
+          </button>
+          {BLOOD_GROUPS.map(bg => (
+            <button key={bg} onClick={() => setBloodFilter(bg)}
+              className={cn('blood-badge text-xs font-display flex-shrink-0 transition-all duration-150',
+                bloodFilter === bg ? `${BLOOD_GROUP_COLORS[bg as keyof typeof BLOOD_GROUP_COLORS]} scale-105` : 'bg-card text-text-muted border-border'
+              )}>
+              {bg}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* List */}

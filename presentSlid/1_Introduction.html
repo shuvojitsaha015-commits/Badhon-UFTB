@@ -1,309 +1,362 @@
 <!DOCTYPE html>
 
-<html class="dark" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Badhon-UFTB | Project Introduction</title>
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
-<!-- Material Symbols -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              "inverse-on-surface": "#565554",
-              "secondary": "#9f9d9d",
-              "error-container": "#7f2927",
-              "primary-fixed-dim": "#00f0b7",
-              "tertiary-fixed-dim": "#e0e6e9",
-              "tertiary": "#f4fafd",
-              "error-dim": "#bb5551",
-              "on-error": "#490106",
-              "on-tertiary-container": "#51585a",
-              "primary": "#00e1ab",
-              "on-secondary-fixed": "#403f3f",
-              "on-surface-variant": "#acabaa",
-              "tertiary-fixed": "#eef5f7",
-              "surface-container-low": "#131313",
-              "outline": "#767575",
-              "on-tertiary-fixed-variant": "#606769",
-              "surface-container-lowest": "#000000",
-              "surface-container": "#1a1919",
-              "on-tertiary": "#596062",
-              "on-secondary-container": "#c1bfbe",
-              "secondary-fixed-dim": "#d6d4d3",
-              "background": "#0e0e0e",
-              "surface-variant": "#262626",
-              "secondary-container": "#3c3b3b",
-              "inverse-surface": "#fcf8f8",
-              "on-surface": "#e7e5e4",
-              "secondary-dim": "#9f9d9d",
-              "on-secondary": "#202020",
-              "tertiary-dim": "#e2e9ec",
-              "on-primary-fixed-variant": "#00694e",
-              "surface-dim": "#0e0e0e",
-              "error": "#ee7d77",
-              "primary-container": "#00513c",
-              "on-secondary-fixed-variant": "#5c5b5b",
-              "on-primary-fixed": "#004935",
-              "on-primary-container": "#00ecb3",
-              "surface": "#0e0e0e",
-              "on-background": "#e7e5e4",
-              "tertiary-container": "#e5ecee",
-              "surface-container-high": "#202020",
-              "primary-fixed": "#36ffc4",
-              "on-tertiary-fixed": "#444b4d",
-              "on-primary": "#004a36",
-              "outline-variant": "#484848",
-              "surface-container-highest": "#262626",
-              "surface-bright": "#2c2c2c",
-              "surface-tint": "#00e1ab",
-              "secondary-fixed": "#e5e2e1",
-              "on-error-container": "#ff9993",
-              "inverse-primary": "#006c51",
-              "primary-dim": "#00d19f"
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Badhon-UFTB | Project Introduction</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-on-surface": "#565554",
+                        "secondary": "#9f9d9d",
+                        "error-container": "#7f2927",
+                        "primary-fixed-dim": "#00f0b7",
+                        "tertiary-fixed-dim": "#e0e6e9",
+                        "tertiary": "#f4fafd",
+                        "error-dim": "#bb5551",
+                        "on-error": "#490106",
+                        "on-tertiary-container": "#51585a",
+                        "primary": "#00e1ab",
+                        "on-secondary-fixed": "#403f3f",
+                        "on-surface-variant": "#acabaa",
+                        "tertiary-fixed": "#eef5f7",
+                        "surface-container-low": "#131313",
+                        "outline": "#767575",
+                        "on-tertiary-fixed-variant": "#606769",
+                        "surface-container-lowest": "#000000",
+                        "surface-container": "#1a1919",
+                        "on-tertiary": "#596062",
+                        "on-secondary-container": "#c1bfbe",
+                        "secondary-fixed-dim": "#d6d4d3",
+                        "background": "#0e0e0e",
+                        "surface-variant": "#262626",
+                        "secondary-container": "#3c3b3b",
+                        "inverse-surface": "#fcf8f8",
+                        "on-surface": "#e7e5e4",
+                        "secondary-dim": "#9f9d9d",
+                        "on-secondary": "#202020",
+                        "tertiary-dim": "#e2e9ec",
+                        "on-primary-fixed-variant": "#00694e",
+                        "surface-dim": "#0e0e0e",
+                        "error": "#ee7d77",
+                        "primary-container": "#00513c",
+                        "on-secondary-fixed-variant": "#5c5b5b",
+                        "on-primary-fixed": "#004935",
+                        "on-primary-container": "#00ecb3",
+                        "surface": "#0e0e0e",
+                        "on-background": "#e7e5e4",
+                        "tertiary-container": "#e5ecee",
+                        "surface-container-high": "#202020",
+                        "primary-fixed": "#36ffc4",
+                        "on-tertiary-fixed": "#444b4d",
+                        "on-primary": "#004a36",
+                        "outline-variant": "#484848",
+                        "surface-container-highest": "#262626",
+                        "surface-bright": "#2c2c2c",
+                        "surface-tint": "#00e1ab",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-error-container": "#ff9993",
+                        "inverse-primary": "#006c51",
+                        "primary-dim": "#00d19f"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
             },
-            fontFamily: {
-              "headline": ["Manrope", "sans-serif"],
-              "body": ["Inter", "sans-serif"],
-              "label": ["Inter", "sans-serif"]
-            },
-            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
-          },
-        },
-      }
+        }
     </script>
-<style>
+    <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
         }
+
         body {
             background-color: #0e0e0e;
             color: #e7e5e4;
         }
+
         .architectural-grid {
             background-image: linear-gradient(to right, #48484810 1px, transparent 1px),
-                              linear-gradient(to bottom, #48484810 1px, transparent 1px);
+                linear-gradient(to bottom, #48484810 1px, transparent 1px);
             background-size: 80px 80px;
         }
+
         .glow-accent {
             filter: blur(120px);
             opacity: 0.15;
         }
     </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  </head>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
 <body class="font-body selection:bg-primary/30 overflow-x-hidden">
-<!-- TopAppBar Navigation Shell -->
-<nav class="fixed top-0 w-full z-50 bg-[#0e0e0e]/60 backdrop-blur-2xl shadow-[0_40px_80px_rgba(231,229,228,0.04)]">
-<div class="flex justify-between items-center px-12 py-8 w-full">
-<div class="flex items-center gap-4">
-<span class="material-symbols-outlined text-[#00e1ab] text-2xl" data-icon="architecture">architecture</span>
-<span class="text-2xl font-bold tracking-tighter text-[#e7e5e4] font-headline">Badhon-UFTB</span>
-</div>
-<div class="hidden md:flex items-center space-x-12">
-<a class="text-[#00e1ab] font-semibold font-manrope tracking-tight font-light transition-colors duration-300" href="#">Overview</a>
-<a class="text-[#767575] font-manrope tracking-tight font-light hover:text-[#00e1ab] transition-colors duration-300" href="#">Architecture</a>
-<a class="text-[#767575] font-manrope tracking-tight font-light hover:text-[#00e1ab] transition-colors duration-300" href="#">Data Engine</a>
-<a class="text-[#767575] font-manrope tracking-tight font-light hover:text-[#00e1ab] transition-colors duration-300" href="#">API</a>
-</div>
-<div class="flex items-center gap-4">
-<span class="text-[#767575] text-xs font-label tracking-widest uppercase">v1.0.4-alpha</span>
-<div class="h-1 w-1 rounded-full bg-[#00e1ab]"></div>
-</div>
-</div>
-</nav>
-<!-- Main Presentation Content -->
-<main class="relative min-h-screen flex flex-col justify-center items-start px-8 md:px-24 pt-32 pb-24 overflow-hidden">
-<!-- Background Decorative Elements -->
-<div class="absolute inset-0 architectural-grid pointer-events-none"></div>
-<div class="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-primary glow-accent rounded-full pointer-events-none"></div>
-<div class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-primary-container glow-accent rounded-full pointer-events-none"></div>
-<!-- Hero Section: Asymmetric Editorial Layout -->
-<div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
-<!-- Left Column: Title and Core Identity -->
-<div class="lg:col-span-8 space-y-12">
-<div class="space-y-4">
-<span class="inline-block px-4 py-1 border border-primary/20 bg-primary/5 text-primary text-[10px] uppercase tracking-[0.3em] font-label rounded-full">
+    <!-- TopAppBar Navigation Shell -->
+    <nav class="fixed top-0 w-full z-50 bg-[#0e0e0e]/60 backdrop-blur-2xl shadow-[0_40px_80px_rgba(231,229,228,0.04)]">
+        <div class="flex justify-between items-center px-12 py-8 w-full">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-[#00e1ab] text-2xl"
+                    data-icon="architecture">architecture</span>
+                <span class="text-2xl font-bold tracking-tighter text-[#e7e5e4] font-headline">Badhon-UFTB</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-12">
+                <a class="text-[#00e1ab] font-semibold font-manrope tracking-tight font-light transition-colors duration-300"
+                    href="#">Overview</a>
+                <a class="text-[#767575] font-manrope tracking-tight font-light hover:text-[#00e1ab] transition-colors duration-300"
+                    href="#">Architecture</a>
+                <a class="text-[#767575] font-manrope tracking-tight font-light hover:text-[#00e1ab] transition-colors duration-300"
+                    href="#">Data Engine</a>
+                <a class="text-[#767575] font-manrope tracking-tight font-light hover:text-[#00e1ab] transition-colors duration-300"
+                    href="#">API</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-[#767575] text-xs font-label tracking-widest uppercase">v1.0.4-alpha</span>
+                <div class="h-1 w-1 rounded-full bg-[#00e1ab]"></div>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Presentation Content -->
+    <main
+        class="relative min-h-screen flex flex-col justify-center items-start px-8 md:px-24 pt-32 pb-24 overflow-hidden">
+        <!-- Background Decorative Elements -->
+        <div class="absolute inset-0 architectural-grid pointer-events-none"></div>
+        <div
+            class="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-primary glow-accent rounded-full pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-primary-container glow-accent rounded-full pointer-events-none">
+        </div>
+        <!-- Hero Section: Asymmetric Editorial Layout -->
+        <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+            <!-- Left Column: Title and Core Identity -->
+            <div class="lg:col-span-8 space-y-12">
+                <div class="space-y-4">
+                    <span
+                        class="inline-block px-4 py-1 border border-primary/20 bg-primary/5 text-primary text-[10px] uppercase tracking-[0.3em] font-label rounded-full">
                         Industry Standard Framework
                     </span>
-<h1 class="text-6xl md:text-8xl lg:text-[10rem] font-headline font-extrabold tracking-tighter leading-[0.9] text-on-surface">
+                    <h1
+                        class="text-6xl md:text-8xl lg:text-[10rem] font-headline font-extrabold tracking-tighter leading-[0.9] text-on-surface">
                         Badhon-UFTB
                     </h1>
-</div>
-<div class="max-w-2xl">
-<p class="text-2xl md:text-3xl font-headline font-light text-on-surface-variant leading-tight tracking-tight">
-                        Scalable Architecture &amp; <span class="text-on-surface">Advanced Data Handling</span> for the next generation of high-concurrency systems.
+                </div>
+                <div class="max-w-2xl">
+                    <p
+                        class="text-2xl md:text-3xl font-headline font-light text-on-surface-variant leading-tight tracking-tight">
+                        Scalable Architecture &amp; <span class="text-on-surface">Advanced Data Handling</span> for
+                        industry standard high-concurrency system.
                     </p>
-</div>
-<div class="flex flex-wrap gap-6 pt-8">
-<button class="px-10 py-5 bg-gradient-to-br from-primary to-primary-container text-on-primary font-headline font-bold text-sm tracking-widest uppercase rounded-md shadow-2xl active:scale-95 transition-transform">
+                    <p
+                        class="text-sm font-headline font-medium text-primary tracking-[0.2em] uppercase mt-6 opacity-80">
+                        Project by Shuvojit Saha
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-6 pt-8">
+                    <button
+                        class="px-10 py-5 bg-gradient-to-br from-primary to-primary-container text-on-primary font-headline font-bold text-sm tracking-widest uppercase rounded-md shadow-2xl active:scale-95 transition-transform">
                         Enter System
                     </button>
-<button class="px-10 py-5 border border-outline-variant/30 text-on-surface font-headline font-medium text-sm tracking-widest uppercase rounded-md hover:bg-white/5 transition-colors active:scale-95">
+                    <button
+                        class="px-10 py-5 border border-outline-variant/30 text-on-surface font-headline font-medium text-sm tracking-widest uppercase rounded-md hover:bg-white/5 transition-colors active:scale-95">
                         View Documentation
                     </button>
-</div>
-</div>
-<!-- Right Column: Abstract Blueprint / Visual Anchor -->
-<div class="lg:col-span-4 hidden lg:block pb-12">
-<div class="relative group">
-<div class="absolute -inset-4 bg-primary/10 rounded-xl blur-2xl group-hover:bg-primary/20 transition-all duration-700"></div>
-<div class="relative aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/10">
-<img alt="Abstract architectural lines" class="w-full h-full object-cover opacity-60 mix-blend-luminosity hover:scale-105 transition-transform duration-1000" data-alt="Abstract minimalist 3D render of intersecting glass planes and neon emerald lines against a dark obsidian background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN_kUWJGQ0AUBppDR50NPBKBqm26x-olCJHd9PTDhf4-3MKL-4VmQ3T_yF7i0EfepGtMYoySkG7qv2LlA2H6xwJyWG_xRpIvG6TzXc_JyoI4j3Jkn3_nunEWzJ9-LABZc0LI_sRC38YCjPoopS15WJp6xkqa3tu2Pgp85L7zKu_NHYaRQmIUydVYZ7tYI1MmSQrjLxpFgP1RmBZHarJ0p7CV9jrl2cLByoTjc0IzoqzcFM4wqv5auxdZ40EvaXST3GUlNKexCpV6v7"/>
-<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
-<div class="absolute bottom-8 left-8 right-8 space-y-2">
-<div class="h-[1px] w-full bg-outline-variant/30"></div>
-<div class="flex justify-between items-center text-[10px] font-label uppercase tracking-widest text-secondary">
-<span>Core Module Architecture</span>
-<span>Ref. 00-A1</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Industry Standard Proof Points (Bento Style) -->
-<div class="relative z-10 w-full mt-32 grid grid-cols-1 md:grid-cols-3 gap-px bg-outline-variant/10 rounded-2xl overflow-hidden">
-<!-- Feature 1 -->
-<div class="bg-surface-container-low p-10 flex flex-col justify-between min-h-[280px] hover:bg-surface-container transition-colors duration-500">
-<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
-<span class="material-symbols-outlined" data-icon="hub">hub</span>
-</div>
-<div>
-<h3 class="text-lg font-headline font-bold text-on-surface mb-2">Full-Stack Solution</h3>
-<p class="text-sm text-on-surface-variant font-light leading-relaxed">
-                        A cohesive ecosystem integrating distributed databases, real-time sync, and reactive frontend components into one unified pipeline.
+                </div>
+            </div>
+            <!-- Right Column: Abstract Blueprint / Visual Anchor -->
+            <div class="lg:col-span-4 hidden lg:block pb-12">
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-4 bg-primary/10 rounded-xl blur-2xl group-hover:bg-primary/20 transition-all duration-700">
+                    </div>
+                    <div
+                        class="relative aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/10">
+                        <img alt="Abstract architectural lines"
+                            class="w-full h-full object-cover opacity-60 mix-blend-luminosity hover:scale-105 transition-transform duration-1000"
+                            data-alt="Abstract minimalist 3D render of intersecting glass planes and neon emerald lines against a dark obsidian background"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN_kUWJGQ0AUBppDR50NPBKBqm26x-olCJHd9PTDhf4-3MKL-4VmQ3T_yF7i0EfepGtMYoySkG7qv2LlA2H6xwJyWG_xRpIvG6TzXc_JyoI4j3Jkn3_nunEWzJ9-LABZc0LI_sRC38YCjPoopS15WJp6xkqa3tu2Pgp85L7zKu_NHYaRQmIUydVYZ7tYI1MmSQrjLxpFgP1RmBZHarJ0p7CV9jrl2cLByoTjc0IzoqzcFM4wqv5auxdZ40EvaXST3GUlNKexCpV6v7" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent">
+                        </div>
+                        <div class="absolute bottom-8 left-8 right-8 space-y-2">
+                            <div class="h-[1px] w-full bg-outline-variant/30"></div>
+                            <div
+                                class="flex justify-between items-center text-[10px] font-label uppercase tracking-widest text-secondary">
+                                <span>Core Module Architecture</span>
+                                <span>Ref. 00-A1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Industry Standard Proof Points (Bento Style) -->
+        <div
+            class="relative z-10 w-full mt-32 grid grid-cols-1 md:grid-cols-3 gap-px bg-outline-variant/10 rounded-2xl overflow-hidden">
+            <!-- Feature 1 -->
+            <div
+                class="bg-surface-container-low p-10 flex flex-col justify-between min-h-[280px] hover:bg-surface-container transition-colors duration-500">
+                <div
+                    class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined" data-icon="hub">hub</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-headline font-bold text-on-surface mb-2">Full-Stack Solution</h3>
+                    <p class="text-sm text-on-surface-variant font-light leading-relaxed">
+                        A cohesive ecosystem integrating distributed databases, real-time sync, and reactive frontend
+                        components into one unified pipeline.
                     </p>
-</div>
-</div>
-<!-- Feature 2 -->
-<div class="bg-surface-container-low p-10 flex flex-col justify-between min-h-[280px] hover:bg-surface-container transition-colors duration-500">
-<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
-<span class="material-symbols-outlined" data-icon="database">database</span>
-</div>
-<div>
-<h3 class="text-lg font-headline font-bold text-on-surface mb-2">High Availability</h3>
-<p class="text-sm text-on-surface-variant font-light leading-relaxed">
-                        Engineered for 99.99% uptime with automated failover and geo-distributed nodes ensuring data integrity at global scale.
+                </div>
+            </div>
+            <!-- Feature 2 -->
+            <div
+                class="bg-surface-container-low p-10 flex flex-col justify-between min-h-[280px] hover:bg-surface-container transition-colors duration-500">
+                <div
+                    class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined" data-icon="database">database</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-headline font-bold text-on-surface mb-2">High Availability</h3>
+                    <p class="text-sm text-on-surface-variant font-light leading-relaxed">
+                        Engineered for 99.99% uptime with automated failover and geo-distributed nodes ensuring data
+                        integrity at global scale.
                     </p>
-</div>
-</div>
-<!-- Feature 3 -->
-<div class="bg-surface-container-low p-10 flex flex-col justify-between min-h-[280px] hover:bg-surface-container transition-colors duration-500">
-<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
-<span class="material-symbols-outlined" data-icon="security">security</span>
-</div>
-<div>
-<h3 class="text-lg font-headline font-bold text-on-surface mb-2">Enterprise Security</h3>
-<p class="text-sm text-on-surface-variant font-light leading-relaxed">
-                        Built-in zero-trust authentication protocols and end-to-end encryption complying with modern international data standards.
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div
+                class="bg-surface-container-low p-10 flex flex-col justify-between min-h-[280px] hover:bg-surface-container transition-colors duration-500">
+                <div
+                    class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined" data-icon="security">security</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-headline font-bold text-on-surface mb-2">Enterprise Security</h3>
+                    <p class="text-sm text-on-surface-variant font-light leading-relaxed">
+                        Built-in zero-trust authentication protocols and end-to-end encryption complying with modern
+                        international data standards.
                     </p>
-</div>
-</div>
-</div>
-</main>
-<!-- BottomNavBar for Mobile -->
-<div class="md:hidden fixed bottom-10 left-0 w-full flex justify-center items-center z-50">
-<div class="bg-[#131313]/80 backdrop-blur-3xl fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full px-6 py-3 w-auto border border-[#484848]/15 flex justify-center items-center gap-6">
-<div class="text-[#00e1ab] bg-[#00e1ab]/10 rounded-full p-2 active:opacity-70 transition-all">
-<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
-</div>
-<div class="text-[#e7e5e4]/40 p-2 hover:text-[#e7e5e4] active:opacity-70 transition-all">
-<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
-</div>
-<div class="text-[#e7e5e4]/40 p-2 hover:text-[#e7e5e4] active:opacity-70 transition-all">
-<span class="material-symbols-outlined" data-icon="layers">layers</span>
-</div>
-<div class="text-[#e7e5e4]/40 p-2 hover:text-[#e7e5e4] active:opacity-70 transition-all">
-<span class="material-symbols-outlined" data-icon="settings">settings</span>
-</div>
-</div>
-</div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- BottomNavBar for Mobile -->
+    <div class="md:hidden fixed bottom-10 left-0 w-full flex justify-center items-center z-50">
+        <div
+            class="bg-[#131313]/80 backdrop-blur-3xl fixed bottom-8 left-1/2 -translate-x-1/2 rounded-full px-6 py-3 w-auto border border-[#484848]/15 flex justify-center items-center gap-6">
+            <div class="text-[#00e1ab] bg-[#00e1ab]/10 rounded-full p-2 active:opacity-70 transition-all">
+                <span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+            </div>
+            <div class="text-[#e7e5e4]/40 p-2 hover:text-[#e7e5e4] active:opacity-70 transition-all">
+                <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+            </div>
+            <div class="text-[#e7e5e4]/40 p-2 hover:text-[#e7e5e4] active:opacity-70 transition-all">
+                <span class="material-symbols-outlined" data-icon="layers">layers</span>
+            </div>
+            <div class="text-[#e7e5e4]/40 p-2 hover:text-[#e7e5e4] active:opacity-70 transition-all">
+                <span class="material-symbols-outlined" data-icon="settings">settings</span>
+            </div>
+        </div>
+    </div>
 
 
 
 
 
-<!-- DOM_CLEANUP_START -->
-<script>
-    const prevSlide = null;
-    const nextSlide = '2_Database_Architecture.html';
+    <!-- DOM_CLEANUP_START -->
+    <script>
+        const prevSlide = null;
+        const nextSlide = '2_Database_Architecture.html';
 
-    // 1. Keyboard & Presenter Remote Navigation
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') {
-            if (nextSlide) window.location.href = nextSlide;
-        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-            if (prevSlide) window.location.href = prevSlide;
-        }
-    });
-
-    // 2. Click Navigation (Clicking right 50% = Next, left 50% = Prev)
-    // We attach this to body so it doesn't interfere but guarantees organic slides progression.
-    document.body.addEventListener('click', (e) => {
-        // Ignore clicks if user is highlighting text
-        if (window.getSelection().toString().length > 0) return;
-        
-        if (e.clientX > window.innerWidth / 2) {
-             if (nextSlide) window.location.href = nextSlide;
-        } else {
-             if (prevSlide) window.location.href = prevSlide;
-        }
-    });
-
-    // 3. Purge Useless Buttons & Empty Links
-    document.querySelectorAll('button, div[role="button"], a').forEach(el => {
-        const tag = el.tagName.toLowerCase();
-        if (tag === 'button' || tag === 'div') {
-            el.remove(); 
-        } else if (tag === 'a') {
-            if (!el.href || el.href.endsWith('#') || el.href === window.location.href) {
-                el.remove();
+        // 1. Keyboard & Presenter Remote Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') {
+                if (nextSlide) window.location.href = nextSlide;
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                if (prevSlide) window.location.href = prevSlide;
             }
-        }
-    });
+        });
 
-    // 4. Purge Unused/Placeholder Generic Cards & Text
-    // This finds nodes containing "Lorem ipsum" or generic UI placeholders, and removes them or their wrapper.
-    const sweepPlaceholders = () => {
-        const textElements = document.querySelectorAll('p, span, h1, h2, h3, h4, h5, h6, div');
-        textElements.forEach(el => {
-            // Only process leafs
-            if (el.children.length === 0 && el.innerText) {
-                const text = el.innerText.toLowerCase().trim();
-                if (
-                    text.includes('lorem ipsum') || 
-                    text.includes('enter your details') || 
-                    text.includes('description goes here') ||
-                    text === 'button'
-                ) {
-                    // It's generic! We hide it.
-                    el.style.display = 'none';
-                    // If it belongs to a generic card, let's try to clear the card's inner HTML to preserve layout block but remove content
-                    const parentCard = el.closest('div[style*="border"], div[class*="card"]');
-                    if(parentCard && parentCard !== document.body) {
-                        parentCard.innerHTML = '';
-                        parentCard.style.opacity = '0.05'; // leave a shadow of it for structural integrity
-                    }
+        // 2. Click Navigation (Clicking right 50% = Next, left 50% = Prev)
+        // We attach this to body so it doesn't interfere but guarantees organic slides progression.
+        document.body.addEventListener('click', (e) => {
+            // Ignore clicks if user is highlighting text
+            if (window.getSelection().toString().length > 0) return;
+
+            if (e.clientX > window.innerWidth / 2) {
+                if (nextSlide) window.location.href = nextSlide;
+            } else {
+                if (prevSlide) window.location.href = prevSlide;
+            }
+        });
+
+        // 3. Purge Useless Buttons & Empty Links
+        document.querySelectorAll('button, div[role="button"], a').forEach(el => {
+            const tag = el.tagName.toLowerCase();
+            if (tag === 'button' || tag === 'div') {
+                el.remove();
+            } else if (tag === 'a') {
+                if (!el.href || el.href.endsWith('#') || el.href === window.location.href) {
+                    el.remove();
                 }
             }
         });
-    }
-    
-    // Execute after a slight delay to ensure browser paints structure completely
-    setTimeout(sweepPlaceholders, 50);
 
-</script>
-<!-- DOM_CLEANUP_END -->
-</body></html>
+        // 4. Purge Unused/Placeholder Generic Cards & Text
+        // This finds nodes containing "Lorem ipsum" or generic UI placeholders, and removes them or their wrapper.
+        const sweepPlaceholders = () => {
+            const textElements = document.querySelectorAll('p, span, h1, h2, h3, h4, h5, h6, div');
+            textElements.forEach(el => {
+                // Only process leafs
+                if (el.children.length === 0 && el.innerText) {
+                    const text = el.innerText.toLowerCase().trim();
+                    if (
+                        text.includes('lorem ipsum') ||
+                        text.includes('enter your details') ||
+                        text.includes('description goes here') ||
+                        text === 'button'
+                    ) {
+                        // It's generic! We hide it.
+                        el.style.display = 'none';
+                        // If it belongs to a generic card, let's try to clear the card's inner HTML to preserve layout block but remove content
+                        const parentCard = el.closest('div[style*="border"], div[class*="card"]');
+                        if (parentCard && parentCard !== document.body) {
+                            parentCard.innerHTML = '';
+                            parentCard.style.opacity = '0.05'; // leave a shadow of it for structural integrity
+                        }
+                    }
+                }
+            });
+        }
+
+        // Execute after a slight delay to ensure browser paints structure completely
+        setTimeout(sweepPlaceholders, 50);
+
+    </script>
+    <!-- DOM_CLEANUP_END -->
+</body>
+
+</html>

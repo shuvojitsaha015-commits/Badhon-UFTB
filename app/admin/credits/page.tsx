@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { Star, Plus, Trash2, GripVertical, Code2, Shield, BookOpen, Eye, EyeOff, Mail, Send, Users, Pencil, X } from 'lucide-react'
+import { Star, Plus, Trash2, GripVertical, Code2, Shield, BookOpen, Eye, EyeOff, Mail, Send, Users, Pencil, X, Pin } from 'lucide-react'
 import toast from 'react-hot-toast'
 import type { CreditMember, Article } from '@/types'
 import CropUpload from '@/components/shared/CropUpload'
@@ -44,6 +44,14 @@ export default function AdminCreditsPage() {
   const [articleImagePreviews, setArticleImagePreviews] = useState<string[]>([])
   const [articleVideoUrls, setArticleVideoUrls] = useState<string[]>([''])
   const [articleImageUploading, setArticleImageUploading] = useState(false)
+
+  /* ── Article Edit modal state ── */
+  const [editingArticle, setEditingArticle] = useState<Article | null>(null)
+  const [editArticleForm, setEditArticleForm] = useState({ title: '', content: '', published: false, is_featured: false })
+  const [editArticleImages, setEditArticleImages] = useState<string[]>([])   // existing URLs
+  const [editArticleNewImages, setEditArticleNewImages] = useState<File[]>([])
+  const [editArticleNewPreviews, setEditArticleNewPreviews] = useState<string[]>([])
+  const [editArticleSaving, setEditArticleSaving] = useState(false)
 
   const fetchCredits = async () => {
     const { data } = await supabase.from('credits').select('*').order('team_type').order('order_index')
@@ -226,12 +234,61 @@ export default function AdminCreditsPage() {
     fetchArticles()
   }
 
+  /* ── Open article edit modal ── */
+  const openArticleEdit = (article: Article) => {
+    setEditingArticle(article)
+    setEditArticleForm({
+      title: article.title,
+      content: article.content,
+      published: article.published,
+      is_featured: article.is_featured || false,
+    })
+    setEditArticleImages(article.images || [])
+    setEditArticleNewImages([])
+    setEditArticleNewPreviews([])
+  }
+
+  /* ── Save article edit ── */
+  const handleArticleEditSave = async () => {
+    if (!editingArticle) return
+    setEditArticleSaving(true)
+
+    // Upload new images
+    const uploadedNewUrls: string[] = []
+    for (const file of editArticleNewImages) {
+      const path = `articles/${Date.now()}-${file.name.replace(/\s/g, '_')}`
+      const { error } = await supabase.storage.from('article-images').upload(path, file, { upsert: false })
+      if (error) { toast.error('Image upload failed: ' + error.message); setEditArticleSaving(false); return }
+      const { data: urlData } = supabase.storage.from('article-images').getPublicUrl(path)
+      uploadedNewUrls.push(urlData.publicUrl)
+    }
+
+    const allImages = [...editArticleImages, ...uploadedNewUrls]
+
+    const { error } = await supabase.from('articles').update({
+      title: editArticleForm.title,
+      content: editArticleForm.content,
+      published: editArticleForm.published,
+      is_featured: editArticleForm.is_featured,
+      published_at: editArticleForm.published ? (editingArticle.published_at || new Date().toISOString()) : null,
+      images: allImages,
+    }).eq('id', editingArticle.id)
+
+    setEditArticleSaving(false)
+    if (error) { toast.error('Failed to update article'); return }
+    toast.success('Article updated!')
+    setEditingArticle(null)
+    fetchArticles()
+  }
+
   const devTeam = credits.filter(m => m.team_type === 'dev' || m.team_type === 'both' || !m.team_type)
   const managementTeam = credits.filter(m => m.team_type === 'management' || m.team_type === 'both')
 
   /* ── Close edit modal on Escape ── */
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setEditingMember(null) }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setEditingMember(null); setEditingArticle(null) }
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
@@ -704,6 +761,11 @@ BADHON UFTB Admin Team`}
                       }`}>
                         {article.published ? '● Published' : '○ Draft'}
                       </span>
+                      {article.is_featured && (
+                        <span className="text-xs px-2 py-0.5 rounded-full border bg-yellow-500/10 text-yellow-400 border-yellow-500/20 flex items-center gap-1">
+                          <Pin size={9} /> Hero
+                        </span>
+                      )}
                     </div>
                     <p className="text-text-muted text-xs truncate">{article.content}</p>
                     <p className="text-text-muted text-xs mt-1">
@@ -721,6 +783,12 @@ BADHON UFTB Admin Team`}
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5 flex-shrink-0">
+                    <button onClick={() => openArticleEdit(article)}
+                      className="p-2 rounded-clay transition-colors hover:bg-red/10"
+                      style={{ background: 'var(--surface)', color: 'var(--text-muted)' }}
+                      title="Edit article">
+                      <Pencil size={14} />
+                    </button>
                     <button
                       onClick={() => toggleArticlePublished(article)}
                       className={`p-2 rounded-clay transition-colors ${
@@ -827,6 +895,128 @@ BADHON UFTB Admin Team`}
                 {editSaving ? 'Saving…' : 'Save Changes'}
               </button>
               <button onClick={() => setEditingMember(null)}
+                className="clay-btn-outline px-5 py-2.5 text-sm">Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Edit Article Modal ── */}
+      {editingArticle && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)' }}
+          onClick={() => setEditingArticle(null)}>
+          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[18px] p-6 space-y-4"
+            style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+            onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between">
+              <h3 className="font-display text-lg tracking-wide">EDIT ARTICLE</h3>
+              <button onClick={() => setEditingArticle(null)}
+                className="p-1.5 rounded-clay hover:bg-red/10 transition-colors" style={{ color: 'var(--text-muted)' }}>
+                <X size={16} />
+              </button>
+            </div>
+
+            <div>
+              <label className="text-xs font-mono text-text-muted uppercase tracking-wider block mb-1">Title</label>
+              <input type="text" value={editArticleForm.title}
+                onChange={e => setEditArticleForm(f => ({ ...f, title: e.target.value }))}
+                className="clay-input w-full px-3 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label className="text-xs font-mono text-text-muted uppercase tracking-wider block mb-1">Content</label>
+              <textarea value={editArticleForm.content}
+                onChange={e => setEditArticleForm(f => ({ ...f, content: e.target.value }))}
+                rows={5} className="clay-input w-full px-3 py-2.5 text-sm resize-none" />
+            </div>
+
+            {/* Existing images with delete */}
+            {editArticleImages.length > 0 && (
+              <div>
+                <label className="text-xs font-mono text-text-muted uppercase tracking-wider block mb-2">Current Images</label>
+                <div className="grid grid-cols-5 gap-2">
+                  {editArticleImages.map((url, i) => (
+                    <div key={i} className="relative aspect-square rounded-[10px] overflow-hidden group"
+                      style={{ border: '1px solid var(--border)' }}>
+                      <img src={url} alt="" className="w-full h-full object-cover" />
+                      <button type="button"
+                        onClick={() => setEditArticleImages(prev => prev.filter((_, idx) => idx !== i))}
+                        className="absolute inset-0 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-lg transition-opacity"
+                        style={{ background: 'rgba(230,57,70,0.7)' }}>
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Add new images */}
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-xs font-mono text-text-muted uppercase tracking-wider">Add New Images</label>
+                <label className="clay-btn-outline px-3 py-1 text-xs cursor-pointer inline-flex items-center gap-1">
+                  <input type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only"
+                    onChange={e => {
+                      const files = Array.from(e.target.files || [])
+                      const remaining = 10 - editArticleImages.length - editArticleNewImages.length
+                      const toAdd = files.slice(0, remaining)
+                      const oversized = toAdd.filter(f => f.size > 5 * 1024 * 1024)
+                      if (oversized.length) { toast.error('Max 5MB per image'); return }
+                      setEditArticleNewImages(prev => [...prev, ...toAdd])
+                      setEditArticleNewPreviews(prev => [...prev, ...toAdd.map(f => URL.createObjectURL(f))])
+                      e.target.value = ''
+                    }} />
+                  + Add
+                </label>
+              </div>
+              {editArticleNewPreviews.length > 0 && (
+                <div className="grid grid-cols-5 gap-2 mt-2">
+                  {editArticleNewPreviews.map((src, i) => (
+                    <div key={i} className="relative aspect-square rounded-[10px] overflow-hidden group"
+                      style={{ border: '1px solid var(--border)' }}>
+                      <img src={src} alt="" className="w-full h-full object-cover" />
+                      <button type="button"
+                        onClick={() => {
+                          setEditArticleNewImages(prev => prev.filter((_, idx) => idx !== i))
+                          setEditArticleNewPreviews(prev => prev.filter((_, idx) => idx !== i))
+                        }}
+                        className="absolute inset-0 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-lg transition-opacity"
+                        style={{ background: 'rgba(0,0,0,0.55)' }}>
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Toggles row */}
+            <div className="flex gap-3 flex-wrap">
+              <label className="flex items-center gap-2 text-sm cursor-pointer">
+                <input type="checkbox" checked={editArticleForm.published}
+                  onChange={e => setEditArticleForm(f => ({ ...f, published: e.target.checked }))}
+                  className="rounded" />
+                <span className="text-text-secondary">Published</span>
+              </label>
+              <button type="button"
+                onClick={() => setEditArticleForm(f => ({ ...f, is_featured: !f.is_featured }))}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-clay border text-xs transition-all ${
+                  editArticleForm.is_featured
+                    ? 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30'
+                    : 'border-border text-text-muted'
+                }`}>
+                <Pin size={12} /> {editArticleForm.is_featured ? 'Pinned to Hero ✓' : 'Pin to Hero'}
+              </button>
+            </div>
+
+            <div className="flex gap-2 pt-2">
+              <button onClick={handleArticleEditSave} disabled={editArticleSaving}
+                className="clay-btn px-5 py-2.5 text-sm flex items-center gap-2 disabled:opacity-60">
+                {editArticleSaving && <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />}
+                {editArticleSaving ? 'Saving…' : 'Save Changes'}
+              </button>
+              <button onClick={() => setEditingArticle(null)}
                 className="clay-btn-outline px-5 py-2.5 text-sm">Cancel</button>
             </div>
           </div>
