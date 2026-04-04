@@ -6,7 +6,7 @@ import Footer from '@/components/layout/Footer'
 import { createClient } from '@/lib/supabase/client'
 import { useApp } from '@/lib/context'
 import { t, tr } from '@/lib/i18n'
-import { Heart, Trophy, ExternalLink, BookOpen, Calendar, X, ChevronRight, Pin } from 'lucide-react'
+import { Heart, Trophy, ExternalLink, BookOpen, Calendar, X, ChevronRight, ChevronLeft, Pin, ArrowUpRight } from 'lucide-react'
 import { BLOOD_GROUP_COLORS, cn } from '@/lib/utils'
 import type { CreditMember } from '@/types'
 import Link from 'next/link'
@@ -160,6 +160,8 @@ export default function CreditsPage() {
   const [articles, setArticles]       = useState<Article[]>([])
   const [openArticle, setOpenArticle] = useState<Article | null>(null)
   const [modalMember, setModalMember] = useState<CreditMember | null>(null)
+  const [articlePage, setArticlePage] = useState(1)
+  const ARTICLES_PER_PAGE = 6
   const supabase = createClient()
 
   useEffect(() => {
@@ -317,57 +319,152 @@ export default function CreditsPage() {
           )}
 
           {/* ── Articles / Blog ── */}
-          {articles.length > 0 && (
-            <section>
-              <div className="flex items-center gap-2 mb-5">
-                <BookOpen size={18} style={{ color: 'var(--red)' }} />
-                <h2 className="font-display text-2xl tracking-wide" style={{ color: 'var(--text-primary)' }}>
-                  {lang === 'en' ? 'ARTICLES' : 'প্রবন্ধ'}
-                </h2>
-              </div>
+          {articles.length > 0 && (() => {
+            // Separate hero article (first featured, or first article)
+            const heroArticle = articles.find(a => a.is_featured) || articles[0]
+            const otherArticles = articles.filter(a => a.id !== heroArticle.id)
+            const totalPages = Math.max(1, Math.ceil(otherArticles.length / ARTICLES_PER_PAGE))
+            const pagedArticles = otherArticles.slice((articlePage - 1) * ARTICLES_PER_PAGE, articlePage * ARTICLES_PER_PAGE)
 
-              {/* Hero + grid layout */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {articles.map((a, i) => {
-                  const isHero = a.is_featured || i === 0
-                  const thumb = a.images?.[0]
-                  const date = a.published_at ? new Date(a.published_at).toLocaleDateString(lang === 'en' ? 'en-US' : 'bn-BD', { year: 'numeric', month: 'short', day: 'numeric' }) : ''
-                  const excerpt = a.content.length > 120 ? a.content.slice(0, 120) + '…' : a.content
-                  return (
-                    <button
-                      key={a.id}
-                      onClick={() => setOpenArticle(a)}
-                      className={`article-card group text-left ${
-                        isHero ? 'md:col-span-2' : ''
-                      }`}
-                    >
-                      {/* Thumbnail */}
-                      {thumb && (
-                        <div className={`article-thumb ${isHero ? 'article-thumb-hero' : 'article-thumb-sm'}`}>
-                          <img src={thumb} alt={a.title} />
-                        </div>
-                      )}
-                      {/* Text */}
-                      <div className="article-text">
-                        {date && (
-                          <span className="article-date">
-                            <Calendar size={10} /> {date}
+            return (
+              <section>
+                <div className="flex items-center gap-2 mb-6">
+                  <BookOpen size={18} style={{ color: 'var(--red)' }} />
+                  <h2 className="font-display text-2xl tracking-wide" style={{ color: 'var(--text-primary)' }}>
+                    {lang === 'en' ? 'ARTICLES' : 'প্রবন্ধ'}
+                  </h2>
+                </div>
+
+                {/* ── HERO ARTICLE CARD ── */}
+                <button
+                  onClick={() => setOpenArticle(heroArticle)}
+                  className="blog-hero group"
+                >
+                  {/* Full-bleed image */}
+                  {heroArticle.images?.[0] ? (
+                    <img
+                      src={heroArticle.images[0]}
+                      alt={heroArticle.title}
+                      className="blog-hero-img"
+                    />
+                  ) : (
+                    <div className="blog-hero-placeholder">
+                      <BookOpen size={48} style={{ color: 'rgba(255,255,255,0.15)' }} />
+                    </div>
+                  )}
+
+                  {/* Blurred bottom overlay */}
+                  <div className="blog-hero-overlay">
+                    <div className="blog-hero-text">
+                      <h3 className="blog-hero-title">{heroArticle.title}</h3>
+                      <p className="blog-hero-excerpt">
+                        {heroArticle.content.length > 160 ? heroArticle.content.slice(0, 160) + '…' : heroArticle.content}
+                      </p>
+                      <div className="blog-hero-meta">
+                        <span className="blog-hero-pill">
+                          BADHON UFTB
+                        </span>
+                        {heroArticle.published_at && (
+                          <span className="blog-hero-pill">
+                            <Calendar size={10} />
+                            {new Date(heroArticle.published_at).toLocaleDateString(
+                              lang === 'en' ? 'en-US' : 'bn-BD',
+                              { year: 'numeric', month: 'short', day: 'numeric' }
+                            )}
                           </span>
                         )}
-                        <h3 className={`article-title ${isHero ? 'text-xl md:text-2xl' : 'text-base'}`}>
-                          {a.title}
-                        </h3>
-                        <p className="article-excerpt">{excerpt}</p>
-                        <span className="article-read-more">
-                          {lang === 'en' ? 'Read more' : 'আরও পড়ুন'} <ChevronRight size={12} />
-                        </span>
+                        {heroArticle.is_featured && (
+                          <span className="blog-hero-pill" style={{ background: 'rgba(234,179,8,0.25)', color: '#facc15' }}>
+                            <Pin size={10} /> {lang === 'en' ? 'Featured' : 'নির্বাচিত'}
+                          </span>
+                        )}
                       </div>
-                    </button>
-                  )
-                })}
-              </div>
-            </section>
-          )}
+                    </div>
+
+                    {/* Arrow button */}
+                    <div className="blog-hero-arrow">
+                      <ArrowUpRight size={20} />
+                    </div>
+                  </div>
+                </button>
+
+                {/* ── REGULAR ARTICLES — 3 per row ── */}
+                {pagedArticles.length > 0 && (
+                  <>
+                    <div className="blog-grid">
+                      {pagedArticles.map(a => {
+                        const thumb = a.images?.[0]
+                        const date = a.published_at
+                          ? new Date(a.published_at).toLocaleDateString(lang === 'en' ? 'en-US' : 'bn-BD', { year: 'numeric', month: 'short', day: 'numeric' })
+                          : ''
+                        const excerpt = a.content.length > 100 ? a.content.slice(0, 100) + '…' : a.content
+                        return (
+                          <button
+                            key={a.id}
+                            onClick={() => setOpenArticle(a)}
+                            className="blog-card group"
+                          >
+                            {/* Image */}
+                            <div className="blog-card-img-wrap">
+                              {thumb ? (
+                                <img src={thumb} alt={a.title} className="blog-card-img" />
+                              ) : (
+                                <div className="blog-card-no-img">
+                                  <BookOpen size={28} style={{ color: 'rgba(255,255,255,0.12)' }} />
+                                </div>
+                              )}
+                            </div>
+                            {/* Text */}
+                            <div className="blog-card-body">
+                              {date && (
+                                <span className="blog-card-date">
+                                  <Calendar size={10} /> {date}
+                                </span>
+                              )}
+                              <h4 className="blog-card-title">{a.title}</h4>
+                              <p className="blog-card-excerpt">{excerpt}</p>
+                              <span className="blog-card-readmore">
+                                {lang === 'en' ? 'Read more' : 'আরও পড়ুন'} <ChevronRight size={12} />
+                              </span>
+                            </div>
+                          </button>
+                        )
+                      })}
+                    </div>
+
+                    {/* Pagination */}
+                    {totalPages > 1 && (
+                      <div className="blog-pagination">
+                        <button
+                          onClick={() => setArticlePage(p => Math.max(1, p - 1))}
+                          disabled={articlePage === 1}
+                          className="blog-page-btn"
+                        >
+                          <ChevronLeft size={16} />
+                        </button>
+                        {Array.from({ length: totalPages }, (_, i) => (
+                          <button
+                            key={i + 1}
+                            onClick={() => setArticlePage(i + 1)}
+                            className={`blog-page-num ${articlePage === i + 1 ? 'active' : ''}`}
+                          >
+                            {i + 1}
+                          </button>
+                        ))}
+                        <button
+                          onClick={() => setArticlePage(p => Math.min(totalPages, p + 1))}
+                          disabled={articlePage === totalPages}
+                          className="blog-page-btn"
+                        >
+                          <ChevronRight size={16} />
+                        </button>
+                      </div>
+                    )}
+                  </>
+                )}
+              </section>
+            )
+          })()}
 
           <p className="text-center text-sm" style={{ color: 'var(--text-muted)' }}>
             {tr(t.credits.contribute, lang)}

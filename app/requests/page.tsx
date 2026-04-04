@@ -135,14 +135,23 @@ export default function RequestsPage() {
           {/* Stats */}
           <div className="grid grid-cols-3 gap-3 mb-6">
             {[
-              { id: 'active',   label: lang === 'en' ? 'Active'   : 'সক্রিয়',  value: active.length,   color: 'text-yellow-400', bg: 'bg-yellow-500/10 border-yellow-500/20' },
-              { id: 'critical', label: lang === 'en' ? 'Critical' : 'জরুরি',   value: criticalCount,   color: 'text-red',        bg: 'bg-red/10 border-red/20' },
-              { id: 'managed',  label: lang === 'en' ? 'Managed'  : 'সমাধান',  value: resolved.length, color: 'text-green-400',  bg: 'bg-green-500/10 border-green-500/20' },
+              { id: 'active',   label: lang === 'en' ? 'Active'   : 'সক্রিয়',  value: active.length,   color: 'text-yellow-400', wc: ['rgba(202,138,4,0.55)','rgba(234,179,8,0.35)','rgba(250,204,21,0.2)'] },
+              { id: 'critical', label: lang === 'en' ? 'Critical' : 'জরুরি',   value: criticalCount,   color: 'text-red',        wc: ['rgba(220,38,38,0.55)','rgba(239,68,68,0.35)','rgba(248,113,113,0.2)'] },
+              { id: 'managed',  label: lang === 'en' ? 'Managed'  : 'সমাধান',  value: resolved.length, color: 'text-green-400',  wc: ['rgba(22,163,74,0.55)','rgba(34,197,94,0.35)','rgba(74,222,128,0.2)'] },
             ].map((s) => (
-              <div key={s.id} className={cn(`clay-card-static text-center border req-wave-container`, s.bg)}>
-                <div className={`req-wave wave-${s.id}`} />
-                <div className={`req-wave wave-${s.id}`} />
-                <div className={`req-wave wave-${s.id}`} />
+              <div key={s.id} className="text-center border req-wave-container rounded-2xl" style={{ borderColor: 'var(--border)' }}>
+                {/* Wave 1 — front, irregular long+short crests */}
+                <svg className="req-wave req-wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                  <path d="M0,45 C60,10 140,75 250,35 C340,5 420,85 550,50 C650,20 720,70 850,40 C950,10 1060,80 1200,45 V120 H0 Z" fill={s.wc[0]}/>
+                </svg>
+                {/* Wave 2 — mid, asymmetric choppy shape */}
+                <svg className="req-wave req-wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                  <path d="M0,55 C100,85 180,20 320,50 C430,75 520,10 650,45 C760,80 870,15 980,55 C1070,80 1130,25 1200,55 V120 H0 Z" fill={s.wc[1]}/>
+                </svg>
+                {/* Wave 3 — back, wide gentle undulation with micro-bumps */}
+                <svg className="req-wave req-wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                  <path d="M0,35 C80,5 200,60 300,25 C380,0 500,70 620,40 C730,15 830,65 940,30 C1040,5 1120,55 1200,35 V120 H0 Z" fill={s.wc[2]}/>
+                </svg>
                 <div className="p-3 relative z-10 flex flex-col items-center justify-center h-full">
                   <p className={`font-display text-3xl mb-1 ${s.color}`} style={{ fontFamily: "'Bebas Neue', var(--font-display), serif" }}>{s.value}</p>
                   <p className="text-xs font-medium tracking-wide uppercase" style={{ color: 'var(--text-primary)', opacity: 0.85 }}>{s.label}</p>
