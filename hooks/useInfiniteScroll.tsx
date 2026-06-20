@@ -42,10 +42,13 @@ export function useInfiniteScroll<T>(
   const items = allItems.slice(0, visibleCount)
   const hasMore = visibleCount < allItems.length
 
-  // Reset when the source array identity changes (e.g. filter changed)
+  // Reset when the source data changes (e.g. filter applied, new data fetched)
+  // Use length as a stable proxy — avoids false resets from .filter() creating
+  // new array references on every render.
+  const itemCount = allItems.length
   useEffect(() => {
     setPage(1)
-  }, [allItems])
+  }, [itemCount])
 
   // Observe sentinel
   useEffect(() => {

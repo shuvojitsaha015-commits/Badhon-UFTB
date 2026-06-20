@@ -1319,13 +1319,14 @@ body, p, span, li, td, th, label, input, textarea, button, a {
 /* ── Mobile ── */
 @media (max-width: 768px) {
   .donor-card {
-    max-width: none;
+    max-width: min(280px, 100%);
+    margin: 0 auto;
   }
   .donor-card-bottom {
-    top: 75%;
+    top: 82%;
   }
   .donor-card-content {
-    height: 160px;
+    height: 170px;
   }
 }
 
